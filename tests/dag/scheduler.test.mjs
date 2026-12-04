@@ -63,7 +63,7 @@ test('initialDone seeds completion from the graph', () => {
   assert.deepEqual([...initialDone(g)], ['story_001']);
 });
 
-test('statusSnapshot matches the tif.story_dag.status shape', () => {
+test('statusSnapshot matches the matt-matt.story_dag.status shape', () => {
   const snap = statusSnapshot(graph(), empty);
   assert.ok(Array.isArray(snap.stories));
   assert.ok(snap.stories.every((s) => 'story_id' in s && 'status' in s));

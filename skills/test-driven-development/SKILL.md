@@ -5,7 +5,7 @@ description: Use when implementing a story spec with focused failing tests befor
 
 # Test-Driven Development
 
-Tif uses TDD inside each story spec implementation.
+matt-matt uses TDD inside each story spec implementation.
 
 ## Loop
 
@@ -28,3 +28,5 @@ misunderstood problem yields tests that certify the misunderstanding. The
 reproduce-first step is the only point where the test is checked against reality
 instead of against the implementation. Cover the spec's named breaking inputs
 (twin records, denied permissions, mismatched counts) in the unit-test plan.
+
+For bug repair, first use `matt-matt:boundary-reproducer` to preserve the same failing input, preconditions, observable output, and focused command. Keep that fixture unchanged through the red-green loop. After it passes, widen through affected module tests, the nearest integration, the original scenario, and full regression rather than running broad suites after every edit.

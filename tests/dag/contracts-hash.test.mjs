@@ -32,28 +32,28 @@ test('non-contract differences do not affect the hash', () => {
 });
 
 test('writeStoryHash stamps spec_contracts_sha into contracts.json in place', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tif-hash-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'matt-matt-hash-'));
   try {
     const specsDir = path.join(dir, 'specs');
     fs.mkdirSync(specsDir, { recursive: true });
     fs.writeFileSync(path.join(specsDir, 'spec_001_x.md'),
       '---\nspec_id: spec_001\ncontracts:\n  provides: [a.b]\n  consumes: []\n---\nbody\n');
     const contracts = path.join(dir, 'contracts.json');
-    fs.writeFileSync(contracts, JSON.stringify({ schema_version: 'tif.contracts.v1', contracts: [] }, null, 2) + '\n');
+    fs.writeFileSync(contracts, JSON.stringify({ schema_version: 'matt-matt.contracts.v1', contracts: [] }, null, 2) + '\n');
 
     const returned = writeStoryHash(dir);
     const written = JSON.parse(fs.readFileSync(contracts, 'utf8'));
     assert.equal(returned, hashStoryDir(dir));
     assert.equal(written.spec_contracts_sha, hashStoryDir(dir));
     // other fields are preserved
-    assert.equal(written.schema_version, 'tif.contracts.v1');
+    assert.equal(written.schema_version, 'matt-matt.contracts.v1');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 
 test('writeStoryHash throws when there is no contracts.json to stamp', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tif-hash-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'matt-matt-hash-'));
   try {
     assert.throws(() => writeStoryHash(dir), /contracts\.json/);
   } finally {

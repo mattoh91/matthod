@@ -1,5 +1,5 @@
 ---
-description: "Scaffold Tif project structure"
+description: "Scaffold matt-matt project structure"
 ---
 
-Use the `tif:scaffolding-repo` skill to scaffold or repair the repository baseline. Do not overwrite existing meaningful files without confirming with the user.
+Use the `matt-matt:scaffolding-repo` skill to scaffold or repair the repository baseline. Do not overwrite existing meaningful files without confirming with the user.

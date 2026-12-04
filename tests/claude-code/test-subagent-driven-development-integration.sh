@@ -3,12 +3,12 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/test-helpers.sh"
-source "$SCRIPT_DIR/../tif-fixtures.sh"
+source "$SCRIPT_DIR/../matt-matt-fixtures.sh"
 
 echo "========================================"
 echo " Integration Test: subagent-driven-development"
 echo "========================================"
-echo "This test executes a story-spec Tif project and may take 10-30 minutes."
+echo "This test executes a story-spec matt-matt project and may take 10-30 minutes."
 
 TEST_PROJECT=$(create_test_project)
 trap "cleanup_test_project $TEST_PROJECT" EXIT
@@ -27,7 +27,7 @@ cat > package.json <<'EOF'
 EOF
 
 mkdir -p src test
-create_tif_docs_fixture "$TEST_PROJECT"
+create_matt_matt_docs_fixture "$TEST_PROJECT"
 
 git init --quiet
 git config user.email "test@test.com"
@@ -36,7 +36,7 @@ git add .
 git commit -m "Initial commit" --quiet
 
 OUTPUT_FILE="$TEST_PROJECT/claude-output.txt"
-PROMPT="Change to directory $TEST_PROJECT and execute the next incomplete Tif story spec from .tif/plans/story_001_auth_system/ using the subagent-driven-development skill. Follow contracts.json, use TDD, run acceptance checks, and update completed flags only when checks pass."
+PROMPT="Change to directory $TEST_PROJECT and execute the next incomplete matt-matt story spec from .matt-matt/plans/story_001_auth_system/ using the subagent-driven-development skill. Follow contracts.json, use TDD, run acceptance checks, and update completed flags only when checks pass."
 
 cd "$SCRIPT_DIR/../.."
 run_with_timeout 1800 claude -p "$PROMPT" --allowed-tools=all --add-dir "$TEST_PROJECT" --permission-mode bypassPermissions 2>&1 | tee "$OUTPUT_FILE"

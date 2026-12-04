@@ -1,8 +1,8 @@
 {
-  "name": "tif",
+  "name": "matt-matt",
   "version": "5.4.0",
   "type": "module",
-  "main": ".opencode/plugins/tif.js",
+  "main": ".opencode/plugins/matt-matt.js",
   "scripts": {
     "test:deck": "node --test tests/deck/*.test.mjs"
   }

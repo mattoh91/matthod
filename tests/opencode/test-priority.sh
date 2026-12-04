@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Test: Skill Priority Resolution
-# Verifies that skills are resolved with correct priority: project > personal > Tif
+# Verifies that skills are resolved with correct priority: project > personal > matt-matt
 # NOTE: These tests require OpenCode to be installed and configured
 set -euo pipefail
 
@@ -17,18 +17,18 @@ trap cleanup_test_env EXIT
 # Create same skill "priority-test" in all three locations with different markers
 echo "Setting up priority test fixtures..."
 
-# 1. Create in Tif location (lowest priority)
-mkdir -p "$TIF_SKILLS_DIR/priority-test"
-cat > "$TIF_SKILLS_DIR/priority-test/SKILL.md" <<'EOF'
+# 1. Create in matt-matt location (lowest priority)
+mkdir -p "$MATT_MATT_SKILLS_DIR/priority-test"
+cat > "$MATT_MATT_SKILLS_DIR/priority-test/SKILL.md" <<'EOF'
 ---
 name: priority-test
-description: Tif version of priority test skill
+description: matt-matt version of priority test skill
 ---
-# Priority Test Skill (Tif Version)
+# Priority Test Skill (matt-matt Version)
 
-This is the TIF version of the priority test skill.
+This is the MATT_MATT version of the priority test skill.
 
-PRIORITY_MARKER_TIF_VERSION
+PRIORITY_MARKER_MATT_MATT_VERSION
 EOF
 
 # 2. Create in personal location (medium priority)
@@ -65,10 +65,10 @@ echo "  Created priority-test skill in all three locations"
 echo ""
 echo "Test 1: Verifying test fixtures..."
 
-if [ -f "$TIF_SKILLS_DIR/priority-test/SKILL.md" ]; then
-    echo "  [PASS] Tif version exists"
+if [ -f "$MATT_MATT_SKILLS_DIR/priority-test/SKILL.md" ]; then
+    echo "  [PASS] matt-matt version exists"
 else
-    echo "  [FAIL] Tif version missing"
+    echo "  [FAIL] matt-matt version missing"
     exit 1
 fi
 
@@ -96,9 +96,9 @@ if ! command -v opencode &> /dev/null; then
     exit 0
 fi
 
-# Test 2: Test that personal overrides Tif
+# Test 2: Test that personal overrides matt-matt
 echo ""
-echo "Test 2: Testing personal > Tif priority..."
+echo "Test 2: Testing personal > matt-matt priority..."
 echo "  Running from outside project directory..."
 
 # Run from HOME (not in project) - should get personal version
@@ -112,19 +112,19 @@ output=$(timeout 60s opencode run --print-logs "Use the use_skill tool to load t
 }
 
 if echo "$output" | grep -qi "PRIORITY_MARKER_PERSONAL_VERSION"; then
-    echo "  [PASS] Personal version loaded (overrides Tif)"
-elif echo "$output" | grep -qi "PRIORITY_MARKER_TIF_VERSION"; then
-    echo "  [FAIL] Tif version loaded instead of personal"
+    echo "  [PASS] Personal version loaded (overrides matt-matt)"
+elif echo "$output" | grep -qi "PRIORITY_MARKER_MATT_MATT_VERSION"; then
+    echo "  [FAIL] matt-matt version loaded instead of personal"
     exit 1
 else
     echo "  [WARN] Could not verify priority marker in output"
     echo "  Output snippet:"
-    echo "$output" | grep -i "priority\|personal\|tif" | head -10
+    echo "$output" | grep -i "priority\|personal\|matt-matt" | head -10
 fi
 
-# Test 3: Test that project overrides both personal and Tif
+# Test 3: Test that project overrides both personal and matt-matt
 echo ""
-echo "Test 3: Testing project > personal > Tif priority..."
+echo "Test 3: Testing project > personal > matt-matt priority..."
 echo "  Running from project directory..."
 
 # Run from project directory - should get project version
@@ -142,8 +142,8 @@ if echo "$output" | grep -qi "PRIORITY_MARKER_PROJECT_VERSION"; then
 elif echo "$output" | grep -qi "PRIORITY_MARKER_PERSONAL_VERSION"; then
     echo "  [FAIL] Personal version loaded instead of project"
     exit 1
-elif echo "$output" | grep -qi "PRIORITY_MARKER_TIF_VERSION"; then
-    echo "  [FAIL] Tif version loaded instead of project"
+elif echo "$output" | grep -qi "PRIORITY_MARKER_MATT_MATT_VERSION"; then
+    echo "  [FAIL] matt-matt version loaded instead of project"
     exit 1
 else
     echo "  [WARN] Could not verify priority marker in output"
@@ -151,12 +151,12 @@ else
     echo "$output" | grep -i "priority\|project\|personal" | head -10
 fi
 
-# Test 4: Test explicit tif: prefix bypasses priority
+# Test 4: Test explicit matt-matt: prefix bypasses priority
 echo ""
-echo "Test 4: Testing tif: prefix forces Tif version..."
+echo "Test 4: Testing matt-matt: prefix forces matt-matt version..."
 
 cd "$TEST_HOME/test-project"
-output=$(timeout 60s opencode run --print-logs "Use the use_skill tool to load tif:priority-test specifically. Show me the exact content including any PRIORITY_MARKER text." 2>&1) || {
+output=$(timeout 60s opencode run --print-logs "Use the use_skill tool to load matt-matt:priority-test specifically. Show me the exact content including any PRIORITY_MARKER text." 2>&1) || {
     exit_code=$?
     if [ $exit_code -eq 124 ]; then
         echo "  [FAIL] OpenCode timed out after 60s"
@@ -164,10 +164,10 @@ output=$(timeout 60s opencode run --print-logs "Use the use_skill tool to load t
     fi
 }
 
-if echo "$output" | grep -qi "PRIORITY_MARKER_TIF_VERSION"; then
-    echo "  [PASS] tif: prefix correctly forces Tif version"
+if echo "$output" | grep -qi "PRIORITY_MARKER_MATT_MATT_VERSION"; then
+    echo "  [PASS] matt-matt: prefix correctly forces matt-matt version"
 elif echo "$output" | grep -qi "PRIORITY_MARKER_PROJECT_VERSION\|PRIORITY_MARKER_PERSONAL_VERSION"; then
-    echo "  [FAIL] tif: prefix did not force Tif version"
+    echo "  [FAIL] matt-matt: prefix did not force matt-matt version"
     exit 1
 else
     echo "  [WARN] Could not verify priority marker in output"

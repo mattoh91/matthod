@@ -1,0 +1,4 @@
+{
+  "tax_quote": {"required": ["jurisdiction", "tax_cents", "expires_at"]},
+  "audit_event": {"forbidden": ["card_number", "cvv"]}
+}

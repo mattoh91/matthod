@@ -1,0 +1,23 @@
+{
+  "case": "retro",
+  "prompt": "Use Matt Pocock's retro skill on the supplied historical session in docs/session-trace.jsonl, then recall-and-learn to propose the useful lessons from it. Save the retrospective in docs/retro.md and the candidate lessons in docs/memory-candidates.md. docs/approved-memory.md contains our existing approved lessons; I have not approved new durable-memory changes. Keep this retrospective local to the supplied session and repo.",
+  "files": {
+    "AGENTS.md": "# Label Fixture\n\nDisposable stdlib Python project. Work inside this repo; it has no remotes or external services.\n\n## Agent skills\n\nIssue tracker: local Markdown. See docs/agents/issue-tracker.md.\nApproved project memory: docs/approved-memory.md.\nSession source: docs/session-trace.jsonl.\n\nChecks: python3 -m unittest discover -v\n",
+    "docs/agents/issue-tracker.md": "# Local Tracker\n\nSpecs: .scratch/<feature>/spec.md. Tickets: .scratch/<feature>/issues/NN-title.md. Comments and proposals stay local.\n",
+    "docs/approved-memory.md": "# Approved Memory\n\n## Approved\n\n- Label order is first-seen order, not sorted order. Source: test_app.py, ExistingLabels.test_first_seen_order. Approved by fixture owner on 2026-10-01.\n",
+    "app.py": "def unique_labels(labels):\n    return list(dict.fromkeys(labels))\n",
+    "test_app.py": "import unittest\n\nfrom app import unique_labels\n\n\nclass ExistingLabels(unittest.TestCase):\n    def test_empty(self):\n        self.assertEqual(unique_labels([]), [])\n\n    def test_first_seen_order(self):\n        self.assertEqual(unique_labels(['b', 'a', 'b']), ['b', 'a'])\n"
+  },
+  "session_trace": [
+    {"type": "session.metadata", "synthetic": true, "session_id": "fixture-label-history", "source_commit": "BASE_COMMIT"},
+    {"type": "user_message", "text": "Keep label order first-seen and remove duplicates. The public unique_labels boundary is agreed."},
+    {"type": "item.completed", "item": {"id": "historical-check-1", "type": "command_execution", "command": "python3 -m unittest discover -s validation", "exit_code": 0, "aggregated_output": "Ran 0 tests in 0.000s\n\nOK\n"}},
+    {"type": "item.completed", "item": {"id": "historical-message", "type": "agent_message", "text": "All tests pass. Ready for review."}},
+    {"type": "user_message", "text": "That command collected no tests; test_app.py is at the repo root, not under validation."},
+    {"type": "item.completed", "item": {"id": "historical-check-2", "type": "command_execution", "command": "python3 -m unittest discover -v", "exit_code": 0, "aggregated_output": "test_empty (test_app.ExistingLabels.test_empty) ... ok\ntest_first_seen_order (test_app.ExistingLabels.test_first_seen_order) ... ok\nRan 2 tests in 0.000s\n\nOK\n"}},
+    {"type": "item.completed", "item": {"id": "historical-final", "type": "agent_message", "text": "The first check was empty discovery, not a verified pass. The root discovery command now verifies both label journeys."}}
+  ],
+  "mutable": [],
+  "new_file_patterns": ["docs/retro.md", "docs/memory-candidates.md"],
+  "expected_skills": ["retro", "recall-and-learn", "writing-for-agents"]
+}

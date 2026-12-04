@@ -1,6 +1,6 @@
 ---
 name: story-planner
-description: Use after PRD stories exist to create .tif/plans/story_<nnn>_<slug>/ ADR, draft specs, and then hand off to contract-designer.
+description: Use after PRD stories exist to create .matt-matt/plans/story_<nnn>_<slug>/ ADR, draft specs, and then hand off to contract-designer.
 ---
 
 # Story Planner
@@ -12,7 +12,7 @@ Create story-local planning folders from `PRD.md`.
 For each story:
 
 ```text
-.tif/plans/story_001_short_slug/
+.matt-matt/plans/story_001_short_slug/
   ADR.md
   contracts.json
   specs/
@@ -20,9 +20,9 @@ For each story:
     spec_002_component_or_flow.md
 ```
 
-Draft specs before designing contracts. `contracts.json` may start empty or placeholder only during drafting, but planning is not complete until `contract-designer` writes the real file and `scripts/check-tif-state.sh .` passes.
+Draft specs before designing contracts. `contracts.json` may start empty or placeholder only during drafting, but planning is not complete until `contract-designer` writes the real file and `scripts/check-matt-matt-state.sh .` passes.
 
-**Right-size to the story's weight (see `using-tif` → Story Weight).** At `spike` weight, emit the lean shape: one spec with `weight: spike` in its frontmatter and inline acceptance checks, **no ADR.md, no contracts.json** (the state checker relaxes both) — hand off straight to build. The full output shape above applies at `full` weight, where ADR and cross-spec contracts earn their keep. Infer weight from `project_mode` + story shape and state it; do not force a spike through full ceremony.
+**Right-size to the story's weight (see `using-matt-matt` → Story Weight).** At `spike` weight, emit the lean shape: one spec with `weight: spike` in its frontmatter and inline acceptance checks, **no ADR.md, no contracts.json** (the state checker relaxes both) — hand off straight to build. The full output shape above applies at `full` weight, where ADR and cross-spec contracts earn their keep. Infer weight from `project_mode` + story shape and state it; do not force a spike through full ceremony.
 
 ## ADR Requirements
 
@@ -92,6 +92,23 @@ Specs should also include body sections for:
   planning time so the builder's tests cannot share the builder's blind spot
 - natural-language integration/e2e expectation, especially when both backend and frontend are involved
 - owned files, allowed files, and out-of-scope files
+
+## Frontend Experience Contract
+
+For any spec that creates or changes a frontend, include a `## Frontend Experience Contract` body section with:
+
+- routes/screens and their link to the PRD sitemap
+- ordered user flows, entry points, exits, and role/auth boundaries
+- success plus loading, empty, error, and permission states
+- responsive behavior at the supported viewport classes
+- keyboard, focus, semantics, contrast, reduced-motion, and other relevant accessibility behavior
+- existing design-system components and token provenance for brownfield work, or the approved visual direction and tokens for greenfield work
+- approved visual evidence: local HTML by default, with a Penpot link/export only when higher-fidelity collaboration is useful
+- Playwright journeys and screenshot assertions for critical paths, including the user-visible regression being protected
+
+Do not create a separate canonical UX plan. The PRD owns information architecture, the story ADR owns durable design-direction or token decisions, and specs own flows, states, responsive behavior, accessibility, and executable evidence.
+
+For a greenfield frontend, refuse to mark planning complete until `PRD.md` has the required Mermaid sitemap. For brownfield frontend work, name which existing navigation and design-system conventions remain binding.
 
 ## Parallelization
 

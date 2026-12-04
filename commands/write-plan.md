@@ -1,5 +1,5 @@
 ---
-description: "Create or update Tif story specs"
+description: "Create or update matt-matt story specs"
 ---
 
-Use `tif:story-planner` to create or update `.tif/plans/story_*/ADR.md` and draft specs, then run `tif:contract-designer`.
+Use `matt-matt:story-planner` to create or update `.matt-matt/plans/story_*/ADR.md` and draft specs, then run `matt-matt:contract-designer`.

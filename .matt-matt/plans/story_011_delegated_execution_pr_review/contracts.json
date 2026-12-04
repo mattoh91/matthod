@@ -1,0 +1,134 @@
+{
+  "schema_version": "matt-matt.contracts.v1",
+  "story_id": "story_011",
+  "contracts": [
+    {
+      "id": "matt-matt.orchestration.task_packet",
+      "provider": "spec_001",
+      "consumers": [
+        "spec_002"
+      ],
+      "schema": {
+        "type": "object",
+        "required": [
+          "model_tier",
+          "role",
+          "goal",
+          "scope",
+          "context",
+          "instructions",
+          "success_criteria",
+          "gates",
+          "side_effects",
+          "return_evidence"
+        ],
+        "properties": {
+          "model_tier": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "worker",
+              "reviewer"
+            ]
+          },
+          "role": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "object"
+          },
+          "context": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "success_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "side_effects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "return_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "matt-matt.review.pre_pr_matrix",
+      "provider": "spec_002",
+      "consumers": [],
+      "schema": {
+        "type": "object",
+        "required": [
+          "security",
+          "algorithms_data_structures",
+          "analytics_data_efficiency",
+          "overengineering",
+          "blocking_findings",
+          "verification_gaps"
+        ],
+        "properties": {
+          "security": {
+            "type": "object"
+          },
+          "algorithms_data_structures": {
+            "type": "object"
+          },
+          "analytics_data_efficiency": {
+            "type": "object"
+          },
+          "overengineering": {
+            "type": "object"
+          },
+          "blocking_findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification_gaps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parallel_groups": [
+    [
+      "spec_001"
+    ],
+    [
+      "spec_002"
+    ]
+  ],
+  "spec_contracts_sha": "5260a0025af13d9fb4cd4819b4f32857ec584d75ec8eb932d7f8408f1cae3db0"
+}

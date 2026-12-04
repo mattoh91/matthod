@@ -1,10 +1,10 @@
 # Story Spec Reviewer Prompt
 
-Review the Tif story planning set.
+Review the matt-matt story planning set.
 
 Inputs:
 
-- `.tif/docs/PRD.md`
+- `.matt-matt/docs/PRD.md`
 - story `ADR.md`
 - story `contracts.json`
 - story specs

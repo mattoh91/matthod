@@ -9,6 +9,7 @@ PROMPTS_DIR="$SCRIPT_DIR/prompts"
 
 SKILLS=(
     "systematic-debugging"
+    "boundary-reproducer"
     "test-driven-development"
     "writing-plans"
     "dispatching-parallel-agents"

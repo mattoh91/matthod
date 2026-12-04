@@ -25,5 +25,5 @@ else
   echo "No known dependency manifest found. Add project setup commands to init.sh."
 fi
 
-mkdir -p .tif/docs
+mkdir -p .matt-matt/docs
 echo "Done."

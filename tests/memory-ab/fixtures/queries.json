@@ -1,0 +1,19 @@
+{
+  "queries": [
+    {
+      "id": "tax-policy",
+      "query": "Where are Singapore and Australia tax rules calculated?",
+      "expected_paths": [".matt-matt/plans/story_001_auth/specs/spec_001_tax.md", "src/tax.js"]
+    },
+    {
+      "id": "expiry-regression",
+      "query": "How does checkout reject an expired tax quote and which regression test covers it?",
+      "expected_paths": [".matt-matt/plans/story_001_auth/ADR.md", "src/checkout.js", "tests/checkout.test.js"]
+    },
+    {
+      "id": "audit-security",
+      "query": "Which audit fields are allowed and how are card details kept out of audit events?",
+      "expected_paths": [".matt-matt/plans/story_001_auth/contracts.json", "src/audit.js"]
+    }
+  ]
+}

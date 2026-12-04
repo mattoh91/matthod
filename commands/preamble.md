@@ -1,5 +1,5 @@
 ---
-description: "Generate Tif session preamble"
+description: "Generate matt-matt session preamble"
 ---
 
-Use the `tif:preamble` skill to generate a copy-paste context block for a fresh session. Do not mutate files unless the user explicitly asks.
+Use the `matt-matt:preamble` skill to generate a copy-paste context block for a fresh session. Do not mutate files unless the user explicitly asks.

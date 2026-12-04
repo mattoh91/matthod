@@ -176,7 +176,8 @@ You MUST complete each phase before proceeding to the next.
    - Automated test if possible
    - One-off test script if no framework
    - MUST have before fixing
-   - Use the `tif:test-driven-development` skill for writing proper failing tests
+   - Use the `matt-matt:test-driven-development` skill for writing proper failing tests
+   - Once evidence identifies the likely failing component, use `matt-matt:boundary-reproducer` to carve the smallest stable input/output boundary and freeze one fast command before editing production code.
 
 2. **Implement Single Fix**
    - Address the root cause identified
@@ -284,8 +285,9 @@ These techniques are part of systematic debugging and available in this director
 - **`condition-based-waiting.md`** - Replace arbitrary timeouts with condition polling
 
 **Related skills:**
-- **tif:test-driven-development** - For creating failing test case (Phase 4, Step 1)
-- **tif:verification-before-completion** - Verify fix worked before claiming success
+- **matt-matt:boundary-reproducer** - Keep one deterministic failing input at the localized module boundary and widen tests only after it turns green
+- **matt-matt:test-driven-development** - For creating failing test case (Phase 4, Step 1)
+- **matt-matt:verification-before-completion** - Verify fix worked before claiming success
 
 ## Real-World Impact
 

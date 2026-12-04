@@ -11,14 +11,14 @@ because everything depends on it.
 
 ## Inputs
 
-- Story DAG from `PRD.md` frontmatter `story_dag` (validated by `scripts/check-tif-state.sh`).
+- Story DAG from `PRD.md` frontmatter `story_dag` (validated by `scripts/check-matt-matt-state.sh`).
 - Graph + status logic: `scripts/dag/story-dag.mjs` and `scripts/dag/scheduler.mjs`.
 
 ## Driver Loop
 
 1. Build the graph and seed the `done` set from already-complete stories:
    `node scripts/dag/scheduler.mjs status .` (writes/echoes the initial
-   `tif.story_dag.status`; persist it to `docs/dag-status.json`).
+   `matt-matt.story_dag.status`; persist it to `docs/dag-status.json`).
 2. Compute the dispatchable set (`node scripts/dag/scheduler.mjs next .`, or
    `dispatchable(graph, state)`). These are stories whose dependency stories are
    all `done`.
@@ -28,6 +28,7 @@ because everything depends on it.
    - **Gate by weight** (`gateFor`): `spike` → auto-advance plato→aristotle→verify
      with no approval pause; `full` → stop for planning approval before build.
    - Run dispatchable stories **concurrently** — they are independent by construction.
+   - The lead remains the scheduler/integrator. Apply the adapter's default model-tier policy inside each story: cheaper capable workers execute bounded specs; lead-equivalent reasoning retains architecture, risky side effects, cross-story integration, and final verification.
 4. On each story transition, update `docs/dag-status.json` and recompute. When a
    story reaches `done`, its dependents may become ready — dispatch them.
 5. **Never dispatch a story whose dependencies are not all `done`.** A `failed`

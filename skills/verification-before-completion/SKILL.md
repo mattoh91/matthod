@@ -87,6 +87,16 @@ Skip any step = lying, not verifying
 ❌ "I've written a regression test" (without red-green verification)
 ```
 
+**Bug-fix widening:**
+```
+Boundary reproducer
+→ Affected module tests
+→ Nearest integration test
+→ Original reported scenario
+→ Full regression suite
+```
+Run the boundary command after every repair iteration. Run each wider gate only after the narrower gate is green, and run the full regression suite once before claiming the bug fixed or creating the PR.
+
 **Build:**
 ```
 ✅ [Run build] [See: exit 0] "Build passes"

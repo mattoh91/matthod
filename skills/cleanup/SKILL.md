@@ -1,6 +1,6 @@
 ---
 name: cleanup
-description: Use at the end of a Tif session after documentation to remove stale state, flag orphaned specs/contracts, run state validation, and prepare memory refresh.
+description: Use at the end of a matt-matt session after documentation to remove stale state, flag orphaned specs/contracts, run state validation, and prepare memory refresh.
 ---
 
 # Cleanup
@@ -9,7 +9,7 @@ Run this after `documentation` and before `update-state`.
 
 ## Checks
 
-1. Run `scripts/check-tif-state.sh .`.
+1. Run `scripts/check-matt-matt-state.sh .`.
 2. Check for story folders with no matching PRD story.
 3. Check for specs with `completed: true` and failing acceptance checks.
 4. Check for contracts not referenced by any spec.

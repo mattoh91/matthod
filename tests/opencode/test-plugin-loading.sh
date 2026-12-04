@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Test: Plugin Loading
-# Verifies that the Tif plugin loads correctly in OpenCode
+# Verifies that the matt-matt plugin loads correctly in OpenCode
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -13,7 +13,7 @@ source "$SCRIPT_DIR/setup.sh"
 # Trap to cleanup on exit
 trap cleanup_test_env EXIT
 
-plugin_link="$OPENCODE_CONFIG_DIR/plugins/tif.js"
+plugin_link="$OPENCODE_CONFIG_DIR/plugins/matt-matt.js"
 
 # Test 1: Verify plugin file exists and is registered
 echo "Test 1: Checking plugin registration..."
@@ -34,26 +34,26 @@ fi
 
 # Test 2: Verify skills directory is populated
 echo "Test 2: Checking skills directory..."
-skill_count=$(find "$TIF_SKILLS_DIR" -name "SKILL.md" | wc -l)
+skill_count=$(find "$MATT_MATT_SKILLS_DIR" -name "SKILL.md" | wc -l)
 if [ "$skill_count" -gt 0 ]; then
     echo "  [PASS] Found $skill_count skills"
 else
-    echo "  [FAIL] No skills found in $TIF_SKILLS_DIR"
+    echo "  [FAIL] No skills found in $MATT_MATT_SKILLS_DIR"
     exit 1
 fi
 
-# Test 3: Check using-tif skill exists (critical for bootstrap)
-echo "Test 3: Checking using-tif skill (required for bootstrap)..."
-if [ -f "$TIF_SKILLS_DIR/using-tif/SKILL.md" ]; then
-    echo "  [PASS] using-tif skill exists"
+# Test 3: Check using-matt-matt skill exists (critical for bootstrap)
+echo "Test 3: Checking using-matt-matt skill (required for bootstrap)..."
+if [ -f "$MATT_MATT_SKILLS_DIR/using-matt-matt/SKILL.md" ]; then
+    echo "  [PASS] using-matt-matt skill exists"
 else
-    echo "  [FAIL] using-tif skill not found (required for bootstrap)"
+    echo "  [FAIL] using-matt-matt skill not found (required for bootstrap)"
     exit 1
 fi
 
 # Test 4: Verify plugin JavaScript syntax (basic check)
 echo "Test 4: Checking plugin JavaScript syntax..."
-if node --check "$TIF_PLUGIN_FILE" 2>/dev/null; then
+if node --check "$MATT_MATT_PLUGIN_FILE" 2>/dev/null; then
     echo "  [PASS] Plugin JavaScript syntax is valid"
 else
     echo "  [FAIL] Plugin has JavaScript syntax errors"
@@ -62,7 +62,7 @@ fi
 
 # Test 5: Verify bootstrap text does not reference a hardcoded skills path
 echo "Test 5: Checking bootstrap does not advertise a wrong skills path..."
-if grep -q 'configDir}/skills/tif/' "$TIF_PLUGIN_FILE"; then
+if grep -q 'configDir}/skills/matt-matt/' "$MATT_MATT_PLUGIN_FILE"; then
     echo "  [FAIL] Plugin still references old configDir skills path"
     exit 1
 else

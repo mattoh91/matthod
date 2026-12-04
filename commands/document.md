@@ -1,5 +1,5 @@
 ---
-description: "Generate Tif project documentation"
+description: "Generate matt-matt project documentation"
 ---
 
-Use `tif:documentation` to prepare local or approved Heineken GenAILab Confluence documentation.
+Use `matt-matt:documentation` to prepare local or approved Heineken GenAILab Confluence documentation.

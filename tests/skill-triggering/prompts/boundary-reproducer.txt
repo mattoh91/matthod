@@ -1,0 +1,1 @@
+A customer supplied one JSON payload that still produces the wrong invoice total. The full test suite takes twenty minutes. Find the smallest useful module boundary, preserve that payload, and use a fast deterministic loop while fixing it.

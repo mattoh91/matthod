@@ -1,0 +1,52 @@
+{
+  "schema_version": "matt-matt.contracts.v1",
+  "story_id": "story_013",
+  "contracts": [
+    {
+      "id": "matt-matt.debug.boundary_reproducer",
+      "provider": "spec_001",
+      "consumers": [],
+      "schema": {
+        "type": "object",
+        "required": [
+          "boundary",
+          "input_fixture",
+          "preconditions",
+          "actual_output",
+          "expected_output",
+          "reproducer_command",
+          "side_effects",
+          "cleanup",
+          "widening_gates"
+        ],
+        "properties": {
+          "boundary": {
+            "type": "string"
+          },
+          "input_fixture": {},
+          "preconditions": {},
+          "actual_output": {},
+          "expected_output": {},
+          "reproducer_command": {
+            "type": "string"
+          },
+          "side_effects": {},
+          "cleanup": {},
+          "widening_gates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 4
+          }
+        }
+      }
+    }
+  ],
+  "parallel_groups": [
+    [
+      "spec_001"
+    ]
+  ],
+  "spec_contracts_sha": "7737d66f62ef5dfba7a0adeb4d93b44bd4d6d788ffa53da4018ab911693aa233"
+}

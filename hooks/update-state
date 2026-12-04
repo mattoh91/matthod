@@ -19,15 +19,15 @@ project_slug() {
   fi
 }
 
-has_tif_file() {
+has_matt_matt_file() {
   local rel="$1"
-  [ -f ".tif/docs/${rel}" ]
+  [ -f ".matt-matt/docs/${rel}" ]
 }
 
-first_tif_file() {
+first_matt_matt_file() {
   local rel="$1"
-  if [ -f ".tif/docs/${rel}" ]; then
-    printf '.tif/docs/%s' "$rel"
+  if [ -f ".matt-matt/docs/${rel}" ]; then
+    printf '.matt-matt/docs/%s' "$rel"
   fi
 }
 
@@ -43,21 +43,21 @@ stage_learning_candidate() {
 
   [ -n "$issue_summary" ] || return 0
 
-  TIF_CANDIDATES_FILE="$candidates_file" \
-  TIF_CANDIDATE_DATE="$today" \
-  TIF_CANDIDATE_NOW="$now" \
-  TIF_CANDIDATE_SOURCE="$audit_file" \
-  TIF_CANDIDATE_EXCERPT="$issue_summary" \
-  TIF_CANDIDATE_VERIFY="scripts/check-tif-state.sh ." \
+  MATT_MATT_CANDIDATES_FILE="$candidates_file" \
+  MATT_MATT_CANDIDATE_DATE="$today" \
+  MATT_MATT_CANDIDATE_NOW="$now" \
+  MATT_MATT_CANDIDATE_SOURCE="$audit_file" \
+  MATT_MATT_CANDIDATE_EXCERPT="$issue_summary" \
+  MATT_MATT_CANDIDATE_VERIFY="scripts/check-matt-matt-state.sh ." \
   node <<'NODE' || true
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const file = process.env.TIF_CANDIDATES_FILE;
-const excerpt = process.env.TIF_CANDIDATE_EXCERPT || '';
+const file = process.env.MATT_MATT_CANDIDATES_FILE;
+const excerpt = process.env.MATT_MATT_CANDIDATE_EXCERPT || '';
 const hash = crypto.createHash('sha1').update(excerpt).digest('hex').slice(0, 12);
-const id = `learn_${(process.env.TIF_CANDIDATE_DATE || '').replace(/-/g, '')}_${hash}`;
+const id = `learn_${(process.env.MATT_MATT_CANDIDATE_DATE || '').replace(/-/g, '')}_${hash}`;
 const existing = fs.existsSync(file)
   ? fs.readFileSync(file, 'utf8').split(/\r?\n/).filter(Boolean)
   : [];
@@ -85,19 +85,19 @@ if (/(invalid|missing|blocked)/i.test(excerpt)) {
 
 const candidate = {
   id,
-  created_at: process.env.TIF_CANDIDATE_NOW,
+  created_at: process.env.MATT_MATT_CANDIDATE_NOW,
   source: {
     type: 'state_audit',
-    path: process.env.TIF_CANDIDATE_SOURCE,
+    path: process.env.MATT_MATT_CANDIDATE_SOURCE,
     excerpt: excerpt.slice(0, 600),
   },
   target: 'memory',
   scope: 'project',
-  proposal: `Review and resolve Tif state findings: ${excerpt.replace(/\s+/g, ' ').slice(0, 280)}`,
+  proposal: `Review and resolve matt-matt state findings: ${excerpt.replace(/\s+/g, ' ').slice(0, 280)}`,
   risk_flags: riskFlags,
   status: 'pending',
   verification: {
-    command: process.env.TIF_CANDIDATE_VERIFY,
+    command: process.env.MATT_MATT_CANDIDATE_VERIFY,
     result: 'pending',
   },
 };
@@ -109,7 +109,7 @@ NODE
 
 script_dir="$(cd "$(dirname "$0")" && pwd)"
 slug="$(project_slug)"
-memory_dir="${HOME}/.tif/memory/${slug}"
+memory_dir="${HOME}/.matt-matt/memory/${slug}"
 session_dir="${memory_dir}/SESSIONS"
 mkdir -p "$session_dir"
 
@@ -132,22 +132,22 @@ changed_files="$({
 recent_commits="$(git log --oneline -8 2>/dev/null || true)"
 
 if [ ! -f "${memory_dir}/MEMORY.md" ]; then
-  printf '# Tif Memory\n' > "${memory_dir}/MEMORY.md"
+  printf '# matt-matt Memory\n' > "${memory_dir}/MEMORY.md"
 fi
 
 if [ ! -f "${memory_dir}/FAILURES.md" ]; then
-  printf '# Tif Failure Modes\n' > "${memory_dir}/FAILURES.md"
+  printf '# matt-matt Failure Modes\n' > "${memory_dir}/FAILURES.md"
 fi
 
 if [ -n "$git_status" ]; then
   append_issue "attention" "Working tree has uncommitted changes; review or commit before clearing context."
 fi
 
-if [ -x "${script_dir}/../scripts/check-tif-state.sh" ]; then
-  "${script_dir}/../scripts/check-tif-state.sh" . > "$validator_tmp" || true
+if [ -x "${script_dir}/../scripts/check-matt-matt-state.sh" ]; then
+  "${script_dir}/../scripts/check-matt-matt-state.sh" . > "$validator_tmp" || true
   while IFS= read -r validator_line; do
     case "$validator_line" in
-      "- [ok]"*|"- [info]"*)
+      "- [ok]"*|"- [info]"*|"- [summary]"*)
         ;;
       "- ["*)
         issue_count=$((issue_count + 1))
@@ -159,32 +159,32 @@ fi
 
 if [ -n "$changed_files" ]; then
   if printf '%s\n' "$changed_files" | grep -Eq '(^|/)(src|app|lib|packages|cmd|internal|components|pages|routes|api|server|client|tests?)/|\.([cm]?[jt]sx?|py|go|rs|java|kt|rb|php|swift|cs|cpp|h|hpp)$'; then
-    if ! printf '%s\n' "$changed_files" | grep -Eq '(^|/)\.tif/(docs|plans)/'; then
-      append_issue "possible-stale" "Code/test files changed without Tif story/docs state in the current diff; check affected specs, contracts, ADR, architecture, and config."
+    if ! printf '%s\n' "$changed_files" | grep -Eq '(^|/)\.matt-matt/(docs|plans)/'; then
+      append_issue "possible-stale" "Code/test files changed without matt-matt story/docs state in the current diff; check affected specs, contracts, ADR, architecture, and config."
     fi
   fi
 fi
 
-if has_tif_file "CONFIG.md"; then
-  config_file="$(first_tif_file "CONFIG.md")"
+if has_matt_matt_file "CONFIG.md"; then
+  config_file="$(first_matt_matt_file "CONFIG.md")"
   if ! grep -Eiq 'settings|config|hyperparameter|tunable|default|allowed|owner' "$config_file" 2>/dev/null; then
     append_issue "possible-stale" "${config_file} does not appear to document settings owners, defaults, or tunables."
   fi
 fi
 
-if has_tif_file "ARCHI.md"; then
-  archi_file="$(first_tif_file "ARCHI.md")"
+if has_matt_matt_file "ARCHI.md"; then
+  archi_file="$(first_matt_matt_file "ARCHI.md")"
   if ! grep -Eq '<mxfile|drawio|draw\.io|```mermaid|graph |flowchart |sequenceDiagram|C4Context|C4Container' "$archi_file" 2>/dev/null; then
     append_issue "possible-stale" "${archi_file} does not appear to contain a draw.io dataflow diagram or supported diagram source."
   fi
 fi
 
-if [ -d ".tif/plans" ]; then
+if [ -d ".matt-matt/plans" ]; then
   while IFS= read -r story_adr; do
     if ! grep -Eiq 'decision|options|consequence|status' "$story_adr" 2>/dev/null; then
       append_issue "possible-stale" "${story_adr} does not appear to record decisions/options/consequences."
     fi
-  done < <(find .tif/plans -maxdepth 2 -type f -name ADR.md 2>/dev/null | sort)
+  done < <(find .matt-matt/plans -maxdepth 2 -type f -name ADR.md 2>/dev/null | sort)
 fi
 
 if [ "$issue_count" -gt 0 ]; then
@@ -193,7 +193,7 @@ if [ "$issue_count" -gt 0 ]; then
 fi
 
 {
-  printf '# Tif State Audit\n\n'
+  printf '# matt-matt State Audit\n\n'
   printf 'Generated: %s\n' "$now"
   printf 'Project: %s\n' "$slug"
   printf 'Working directory: %s\n\n' "$(pwd)"
@@ -222,12 +222,12 @@ fi
     printf 'Unavailable.\n'
   fi
   printf '\n## Learning Candidates\n\n'
-  printf 'Review pending candidates with `scripts/tif-memory-review.sh`.\n'
+  printf 'Review pending candidates with `scripts/matt-matt-memory-review.sh`.\n'
   printf 'Candidate file: `%s`\n' "$candidates_file"
 } > "$audit_file"
 
 {
-  printf '<tif-preamble>\n'
+  printf '<matt-matt-preamble>\n'
   printf 'Project: %s\n' "$slug"
   printf 'Generated: %s\n' "$now"
   printf 'Current state: See %s\n' "$audit_file"
@@ -250,20 +250,20 @@ fi
     printf -- '- Unavailable.\n'
   fi
   printf 'Next session checklist:\n'
-  printf -- '- Read .tif/docs/PRD.md for project mode, context, and stories.\n'
-  printf -- '- Read .tif/plans/story_*/ADR.md for decisions and workflow rationale.\n'
-  printf -- '- Read .tif/plans/story_*/specs/spec_*.md for dependencies, completed flags, and acceptance checks.\n'
-  printf -- '- Read .tif/plans/story_*/contracts.json for cross-spec schemas.\n'
-  printf -- '- Read .tif/docs/CONFIG.md for env vars, settings owners, MCP setup, and tunables.\n'
+  printf -- '- Read .matt-matt/docs/PRD.md for project mode, context, and stories.\n'
+  printf -- '- Read .matt-matt/plans/story_*/ADR.md for decisions and workflow rationale.\n'
+  printf -- '- Read .matt-matt/plans/story_*/specs/spec_*.md for dependencies, completed flags, and acceptance checks.\n'
+  printf -- '- Read .matt-matt/plans/story_*/contracts.json for cross-spec schemas.\n'
+  printf -- '- Read .matt-matt/docs/CONFIG.md for env vars, settings owners, MCP setup, and tunables.\n'
   printf -- '- Read %s and update stale docs or memory before implementation.\n' "$audit_file"
-  printf -- '- Run scripts/tif-memory-review.sh before promoting any staged learning candidates.\n'
+  printf -- '- Run scripts/matt-matt-memory-review.sh before promoting any staged learning candidates.\n'
   printf -- '- Do not mark a spec completed=true until all acceptance checks pass.\n'
-  printf '</tif-preamble>\n'
+  printf '</matt-matt-preamble>\n'
 } > "$preamble_file"
 
 {
-  printf '\n## Tif Update State — %s\n\n' "$now"
-  printf -- '- Event: %s\n' "${TIF_HOOK_EVENT:-manual}"
+  printf '\n## matt-matt Update State — %s\n\n' "$now"
+  printf -- '- Event: %s\n' "${MATT_MATT_HOOK_EVENT:-manual}"
   printf -- '- Audit: %s\n' "$audit_file"
   printf -- '- Preamble: %s\n' "$preamble_file"
   printf -- '- Candidates: %s\n' "$candidates_file"
@@ -271,7 +271,7 @@ fi
 } >> "$session_file"
 
 if [ "$silent" -eq 0 ]; then
-  printf 'Tif state refreshed.\n'
+  printf 'matt-matt state refreshed.\n'
   printf 'Audit: %s\n' "$audit_file"
   printf 'Preamble: %s\n' "$preamble_file"
   printf 'Issues: %s\n' "$issue_count"

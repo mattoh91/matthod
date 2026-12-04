@@ -9,8 +9,8 @@ Use when a project needs a polished interactive local HTML explainer.
 
 Inputs:
 
-- `.tif/docs/PRD.md`
-- `.tif/docs/ARCHI.md`
+- `.matt-matt/docs/PRD.md`
+- `.matt-matt/docs/ARCHI.md`
 - story specs
 - story contracts
 - story ADRs

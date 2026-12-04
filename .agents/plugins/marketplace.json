@@ -1,11 +1,11 @@
 {
-  "name": "tif-local",
+  "name": "matt-matt-local",
   "interface": {
-    "displayName": "Tif Local"
+    "displayName": "matt-matt Local"
   },
   "plugins": [
     {
-      "name": "tif",
+      "name": "matt-matt",
       "source": {
         "source": "local",
         "path": "./"

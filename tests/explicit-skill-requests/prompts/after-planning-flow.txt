@@ -1,4 +1,4 @@
-Great, the story plan, specs, and contracts are complete under .tif/plans/story_001_auth/.
+Great, the story plan, specs, and contracts are complete under .matt-matt/plans/story_001_auth/.
 
 Here's a summary of what we designed:
 - F001: Add User Model with email/password fields

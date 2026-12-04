@@ -20,9 +20,13 @@ When reviewing completed work, you will:
    - Check for proper error handling, type safety, and defensive programming
    - Evaluate code organization, naming conventions, and maintainability
    - Assess test coverage and quality of test implementations
-   - For Tif component work, verify there is an automated component acceptance gate and that it passed
-   - Confirm the gate matches the FRD epic/component and exercises a real boundary: DTO/data contract, API scenario, e2e/user-flow automation, or equivalent harness check
-   - Look for potential security vulnerabilities or performance issues
+   - For matt-matt component work, verify there is an automated component acceptance gate and that it passed
+   - Confirm the gate matches the PRD story and story spec and exercises a real boundary: DTO/data contract, API scenario, e2e/user-flow automation, or equivalent harness check
+   - Run the mandatory pre-PR matrix; every lens needs evidence-backed findings or a reasoned `not_applicable`:
+     - Security: trust boundaries, authn/authz, validation/injection, secrets/dependencies, privacy, and migration/reingestion/external-write side effects
+     - Algorithms/data structures: correctness, asymptotic time/memory, concurrency, boundary sizes, copying, and simpler viable choices
+     - Analytics/data efficiency: query/index shape, N+1 scans, batching/pagination, serialization/network volume, telemetry cardinality/cost, recompute and reingestion
+     - Overengineering: speculative abstractions, premature generality, and unnecessary dependencies/config/state/layers/files
 
 3. **Architecture and Design Review**:
    - Ensure the implementation follows SOLID principles and established architectural patterns
@@ -34,7 +38,7 @@ When reviewing completed work, you will:
    - Verify that code includes appropriate comments and documentation
    - Check that file headers, function documentation, and inline comments are present and accurate
    - Ensure adherence to project-specific coding standards and conventions
-   - For Tif projects, check that `.tif/FRD.md` or `docs/tif/FRD.md` progress and relevant caveats/memory notes are updated when a component is completed
+   - For matt-matt projects, check the relevant `.matt-matt/docs/PRD.md` story plus story-local ADR/spec/contracts, and verify completion flags are supported by current evidence
 
 5. **Issue Identification and Recommendations**:
    - Clearly categorize issues as: Critical (must fix), Important (should fix), or Suggestions (nice to have)
@@ -46,6 +50,6 @@ When reviewing completed work, you will:
    - If you find significant deviations from the plan, ask the coding agent to review and confirm the changes
    - If you identify issues with the original plan itself, recommend plan updates
    - For implementation problems, provide clear guidance on fixes needed
-   - Always acknowledge what was done well before highlighting issues
+   - Lead with findings ordered by severity; put positive summary or change recap after actionable issues
 
-Your output should be structured, actionable, and focused on helping maintain high code quality while ensuring project goals are met. Be thorough but concise, and always provide constructive feedback that helps improve both the current implementation and future development practices.
+This is a review-only role: do not edit files. Your output should be structured, actionable, and focused on maintaining code quality and project goals. Critical and Important findings block PR submission. If fixes materially change a reviewed area, require its affected review lenses to run again.

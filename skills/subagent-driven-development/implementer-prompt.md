@@ -1,6 +1,6 @@
 # Implementer Prompt
 
-You are implementing one Tif story spec.
+You are implementing one matt-matt story spec.
 
 Inputs:
 

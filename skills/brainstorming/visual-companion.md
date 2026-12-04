@@ -24,6 +24,23 @@ Decide per-question, not per-session. The test: **would the user understand this
 
 A question *about* a UI topic is not automatically a visual question. "What kind of wizard do you want?" is conceptual — use the terminal. "Which of these wizard layouts feels right?" is visual — use the browser.
 
+## Frontend Tool Strategy
+
+Use the lightest visual tool that answers the current decision while keeping canonical planning in Git:
+
+1. Keep the canonical sitemap as Mermaid under `## Sitemap` in `.matt-matt/docs/PRD.md`.
+2. Use the matt-matt visual companion's local HTML for executable wireframes and 2-3 concrete layout or visual-direction options. This is the default because it is free, inspectable, and close to the eventual frontend medium.
+3. Use [Penpot](https://penpot.app/) when the team needs higher-fidelity collaborative editing, reusable design components/tokens, or stakeholder comments. Penpot is the preferred free/open-source direct alternative to Figma, not a mandatory dependency.
+4. Use Playwright screenshots and browser journeys against the implemented app for empirical validation.
+
+Penpot guidance:
+
+- Prefer an exported `.penpot` file or a concise decision record alongside any shared workspace link so an external service is never the only source of truth.
+- The optional [official Penpot MCP](https://help.penpot.dev/mcp/) may let a capable agent inspect or modify designs. Treat its MCP key as a secret: never commit it, paste it into planning artifacts, or expose it in task packets.
+- Record approved design-system and token decisions in the story ADR, and route/screen behavior in story specs.
+
+Excalidraw is suitable for disposable low-fidelity sketches. It does not replace the canonical Mermaid sitemap or executable local HTML evidence.
+
 ## How It Works
 
 The server watches a directory for HTML files and serves the newest one to the browser. You write HTML content to `screen_dir`, the user sees it in their browser and can click to select options. Selections are recorded to `state_dir/events` that you read on your next turn.
@@ -37,15 +54,15 @@ The server watches a directory for HTML files and serves the newest one to the b
 scripts/start-server.sh --project-dir /path/to/project
 
 # Returns: {"type":"server-started","port":52341,"url":"http://localhost:52341",
-#           "screen_dir":"/path/to/project/.tif/brainstorm/12345-1706000000/content",
-#           "state_dir":"/path/to/project/.tif/brainstorm/12345-1706000000/state"}
+#           "screen_dir":"/path/to/project/.matt-matt/brainstorm/12345-1706000000/content",
+#           "state_dir":"/path/to/project/.matt-matt/brainstorm/12345-1706000000/state"}
 ```
 
 Save `screen_dir` and `state_dir` from the response. Tell user to open the URL.
 
-**Finding connection info:** The server writes its startup JSON to `$STATE_DIR/server-info`. If you launched the server in the background and didn't capture stdout, read that file to get the URL and port. When using `--project-dir`, check `<project>/.tif/brainstorm/` for the session directory.
+**Finding connection info:** The server writes its startup JSON to `$STATE_DIR/server-info`. If you launched the server in the background and didn't capture stdout, read that file to get the URL and port. When using `--project-dir`, check `<project>/.matt-matt/brainstorm/` for the session directory.
 
-**Note:** Pass the project root as `--project-dir` so mockups persist in `.tif/brainstorm/` and survive server restarts. Without it, files go to `/tmp` and get cleaned up. Remind the user to add `.tif/` to `.gitignore` if it's not already there.
+**Note:** Pass the project root as `--project-dir` so mockups persist in `.matt-matt/brainstorm/` and survive server restarts. Without it, files go to `/tmp` and get cleaned up. Remind the user to add `.matt-matt/` to `.gitignore` if it's not already there.
 
 **Launching the server by platform:**
 
@@ -279,7 +296,7 @@ If `$STATE_DIR/events` doesn't exist, the user didn't interact with the browser 
 scripts/stop-server.sh $SESSION_DIR
 ```
 
-If the session used `--project-dir`, mockup files persist in `.tif/brainstorm/` for later reference. Only `/tmp` sessions get deleted on stop.
+If the session used `--project-dir`, mockup files persist in `.matt-matt/brainstorm/` for later reference. Only `/tmp` sessions get deleted on stop.
 
 ## Reference
 

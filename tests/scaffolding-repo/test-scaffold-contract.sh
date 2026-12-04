@@ -43,14 +43,15 @@ assert_contains() {
   fi
 }
 
-assert_file "$template/.tif/docs/PRD.md" "scaffold includes PRD.md"
-assert_file "$template/.tif/docs/ARCHI.md" "scaffold includes ARCHI.md"
-assert_file "$template/.tif/docs/CONFIG.md" "scaffold includes CONFIG.md"
-assert_absent "$template/.tif/plans/story_001_initial_workflow/plan.md" "scaffold omits story plan"
-assert_file "$template/.tif/plans/story_001_initial_workflow/ADR.md" "scaffold includes story ADR"
-assert_file "$template/.tif/plans/story_001_initial_workflow/contracts.json" "scaffold includes story contracts"
-assert_file "$template/.tif/plans/story_001_initial_workflow/specs/spec_001_initial_slice.md" "scaffold includes story spec"
-doc_count="$(find "$template/.tif/docs" -maxdepth 1 -type f | wc -l | tr -d ' ')"
+assert_file "$template/.matt-matt/docs/PRD.md" "scaffold includes PRD.md"
+assert_file "$template/.matt-matt/docs/ARCHI.md" "scaffold includes ARCHI.md"
+assert_file "$template/.matt-matt/docs/CONFIG.md" "scaffold includes CONFIG.md"
+assert_contains "$template/.matt-matt/docs/PRD.md" "frontend: false" "scaffold requires an explicit frontend classification"
+assert_absent "$template/.matt-matt/plans/story_001_initial_workflow/plan.md" "scaffold omits story plan"
+assert_file "$template/.matt-matt/plans/story_001_initial_workflow/ADR.md" "scaffold includes story ADR"
+assert_file "$template/.matt-matt/plans/story_001_initial_workflow/contracts.json" "scaffold includes story contracts"
+assert_file "$template/.matt-matt/plans/story_001_initial_workflow/specs/spec_001_initial_slice.md" "scaffold includes story spec"
+doc_count="$(find "$template/.matt-matt/docs" -maxdepth 1 -type f | wc -l | tr -d ' ')"
 if [ "$doc_count" -eq 3 ]; then
   printf '[PASS] scaffold docs contain only current top-level docs\n'
 else
@@ -62,6 +63,7 @@ assert_contains "$skill" "Brewery / GenAI Gateway Client" "scaffold skill docume
 assert_contains "$skill" "Atlassian MCP" "scaffold skill documents Atlassian MCP"
 assert_contains "$intake" "greenfield" "project-intake detects greenfield"
 assert_contains "$intake" "brownfield" "project-intake detects brownfield"
+assert_contains "$intake" "frontend: true" "project-intake records frontend projects"
 assert_contains "$intake" "Heineken" "project-intake detects Heineken"
 assert_file "$repo_root/skills/scaffolding-repo/references/brewery-client.py" "brewery client reference exists"
 assert_file "$repo_root/skills/scaffolding-repo/references/brewery-client.md" "brewery client docs reference exists"

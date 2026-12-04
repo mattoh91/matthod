@@ -1,5 +1,5 @@
 ---
-description: "Address PR or code review feedback with Tif"
+description: "Address PR or code review feedback with matt-matt"
 ---
 
-Use the `tif:review` skill to inspect review comments, address them one concern at a time, verify the changes, reply to reviewers, and update Tif state when needed.
+Use `matt-matt:review`. Before PR submission, proactively run `matt-matt:requesting-code-review` across security, algorithms/data structures, analytics/data efficiency, and overengineering; for existing feedback, address concerns one at a time. Verify fixes, rerun affected review lenses, reply to reviewers, and update matt-matt state when needed.

@@ -14,26 +14,26 @@ export XDG_CONFIG_HOME="$TEST_HOME/.config"
 export OPENCODE_CONFIG_DIR="$TEST_HOME/.config/opencode"
 
 # Standard install layout:
-#   $OPENCODE_CONFIG_DIR/tif/             ← package root
-#   $OPENCODE_CONFIG_DIR/tif/skills/      ← skills dir (../../skills from plugin)
-#   $OPENCODE_CONFIG_DIR/tif/.opencode/plugins/tif.js ← plugin file
-#   $OPENCODE_CONFIG_DIR/plugins/tif.js   ← symlink OpenCode reads
+#   $OPENCODE_CONFIG_DIR/matt-matt/             ← package root
+#   $OPENCODE_CONFIG_DIR/matt-matt/skills/      ← skills dir (../../skills from plugin)
+#   $OPENCODE_CONFIG_DIR/matt-matt/.opencode/plugins/matt-matt.js ← plugin file
+#   $OPENCODE_CONFIG_DIR/plugins/matt-matt.js   ← symlink OpenCode reads
 
-TIF_DIR="$OPENCODE_CONFIG_DIR/tif"
-TIF_SKILLS_DIR="$TIF_DIR/skills"
-TIF_PLUGIN_FILE="$TIF_DIR/.opencode/plugins/tif.js"
+MATT_MATT_DIR="$OPENCODE_CONFIG_DIR/matt-matt"
+MATT_MATT_SKILLS_DIR="$MATT_MATT_DIR/skills"
+MATT_MATT_PLUGIN_FILE="$MATT_MATT_DIR/.opencode/plugins/matt-matt.js"
 
 # Install skills
-mkdir -p "$TIF_DIR"
-cp -r "$REPO_ROOT/skills" "$TIF_DIR/"
+mkdir -p "$MATT_MATT_DIR"
+cp -r "$REPO_ROOT/skills" "$MATT_MATT_DIR/"
 
 # Install plugin
-mkdir -p "$(dirname "$TIF_PLUGIN_FILE")"
-cp "$REPO_ROOT/.opencode/plugins/tif.js" "$TIF_PLUGIN_FILE"
+mkdir -p "$(dirname "$MATT_MATT_PLUGIN_FILE")"
+cp "$REPO_ROOT/.opencode/plugins/matt-matt.js" "$MATT_MATT_PLUGIN_FILE"
 
 # Register plugin via symlink (what OpenCode actually reads)
 mkdir -p "$OPENCODE_CONFIG_DIR/plugins"
-ln -sf "$TIF_PLUGIN_FILE" "$OPENCODE_CONFIG_DIR/plugins/tif.js"
+ln -sf "$MATT_MATT_PLUGIN_FILE" "$OPENCODE_CONFIG_DIR/plugins/matt-matt.js"
 
 # Create test skills in different locations for testing
 
@@ -67,10 +67,10 @@ EOF
 
 echo "Setup complete: $TEST_HOME"
 echo "OPENCODE_CONFIG_DIR:  $OPENCODE_CONFIG_DIR"
-echo "Tif dir:      $TIF_DIR"
-echo "Skills dir:           $TIF_SKILLS_DIR"
-echo "Plugin file:          $TIF_PLUGIN_FILE"
-echo "Plugin registered at: $OPENCODE_CONFIG_DIR/plugins/tif.js"
+echo "matt-matt dir:      $MATT_MATT_DIR"
+echo "Skills dir:           $MATT_MATT_SKILLS_DIR"
+echo "Plugin file:          $MATT_MATT_PLUGIN_FILE"
+echo "Plugin registered at: $OPENCODE_CONFIG_DIR/plugins/matt-matt.js"
 echo "Test project at:      $TEST_HOME/test-project"
 
 # Helper function for cleanup (call from tests or trap)
@@ -83,6 +83,6 @@ cleanup_test_env() {
 # Export for use in tests
 export -f cleanup_test_env
 export REPO_ROOT
-export TIF_DIR
-export TIF_SKILLS_DIR
-export TIF_PLUGIN_FILE
+export MATT_MATT_DIR
+export MATT_MATT_SKILLS_DIR
+export MATT_MATT_PLUGIN_FILE

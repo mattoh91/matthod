@@ -1,12 +1,12 @@
 {
-  "name": "tif",
+  "name": "matt-matt",
   "description": "Personal cross-harness SWE workflow plugin: PRD stories, story specs/contracts, memory, build/review, documentation, cleanup, and scaffold helpers.",
   "version": "5.4.0",
   "author": {
     "name": "mattoh91"
   },
-  "homepage": "https://github.com/mattoh91/tif",
-  "repository": "https://github.com/mattoh91/tif",
+  "homepage": "https://github.com/mattoh91/matt-matt",
+  "repository": "https://github.com/mattoh91/matt-matt",
   "license": "MIT",
   "keywords": [
     "skills",

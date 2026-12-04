@@ -20,7 +20,7 @@ Use this when implementation choices affect simplicity or effectiveness:
 ## Workflow
 
 1. Identify the spec(s) whose implementation choice depends on research.
-2. **Query the research brain first (when configured).** If `TIF_RESEARCH_BRAIN`
+2. **Query the research brain first (when configured).** If `MATT_MATT_RESEARCH_BRAIN`
    resolves to a directory, `qmd` is on PATH, and `<dir>/.qmd/` exists, run —
    from the brain dir — `qmd query "<research question>" --format json -n 3`
    before any web search. A relevant hit is recorded as an evidence record with
@@ -29,8 +29,8 @@ Use this when implementation choices affect simplicity or effectiveness:
    the local note). Then do web research only for what the brain did **not**
    cover. If any precondition fails (var unset, no `qmd`, no index), or the query
    exits non-zero / returns no relevant hit, **skip silently** and continue with
-   web-first research — no error, no behavior change. See `TIF_RESEARCH_BRAIN` in
-   `.tif/docs/CONFIG.md`.
+   web-first research — no error, no behavior change. See `MATT_MATT_RESEARCH_BRAIN` in
+   `.matt-matt/docs/CONFIG.md`.
 3. Prefer primary docs, official references, major GitHub repositories, arXiv/primary papers, and security advisories.
 4. Compare the simplest viable options.
 5. Record evidence in the story `ADR.md` or spec body:
@@ -50,6 +50,6 @@ Use this when implementation choices affect simplicity or effectiveness:
    re-embed so it is retrievable: `qmd update && qmd embed` in the brain dir.
    Skip when the brain is unconfigured or the evidence was already a brain hit.
 8. Update contracts if the choice changes schemas or dependencies.
-9. Run `scripts/check-tif-state.sh .`.
+9. Run `scripts/check-matt-matt-state.sh .`.
 
 Skip external research for trivial or purely local edits only when the ADR/spec records why research is unnecessary.

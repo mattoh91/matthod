@@ -1,6 +1,6 @@
 # Spec Reviewer Prompt
 
-Review whether the implementation satisfies the target Tif story spec.
+Review whether the implementation satisfies the target matt-matt story spec.
 
 Check:
 

@@ -1,12 +1,12 @@
 {
-  "name": "tif-dev",
-  "description": "Development marketplace for the Tif cross-harness SWE workflow plugin",
+  "name": "matt-matt-dev",
+  "description": "Development marketplace for the matt-matt cross-harness SWE workflow plugin",
   "owner": {
     "name": "mattoh91"
   },
   "plugins": [
     {
-      "name": "tif",
+      "name": "matt-matt",
       "description": "Personal cross-harness SWE workflow plugin: PRD stories, story specs/contracts, memory, build/review, documentation, cleanup, and scaffold helpers.",
       "version": "5.4.0",
       "source": "./",

@@ -1,4 +1,4 @@
-// Story-level dependency graph for tif (story_009). Reusable model shared by
+// Story-level dependency graph for matt-matt (story_009). Reusable model shared by
 // the state checker (validation), the scheduler (ready set), and the visualizer.
 //
 // Story dependencies live in PRD.md frontmatter:
@@ -115,10 +115,10 @@ function specMetas(storyDir) {
 }
 
 export function buildGraph(root) {
-  const prdPath = path.join(root, '.tif', 'docs', 'PRD.md');
+  const prdPath = path.join(root, '.matt-matt', 'docs', 'PRD.md');
   const prd = fs.existsSync(prdPath) ? fs.readFileSync(prdPath, 'utf8') : '';
   const dag = parseStoryDag(prd);
-  const plansDir = path.join(root, '.tif', 'plans');
+  const plansDir = path.join(root, '.matt-matt', 'plans');
   const nodes = storyDirs(plansDir).map((dir) => {
     const id = dir.match(/^(story_\d{3})_/)[1];
     const metas = specMetas(path.join(plansDir, dir));
@@ -137,7 +137,7 @@ export function buildGraph(root) {
 
 export function validate(root) {
   const { nodes, dag } = buildGraph(root);
-  const prdPath = path.join(root, '.tif', 'docs', 'PRD.md');
+  const prdPath = path.join(root, '.matt-matt', 'docs', 'PRD.md');
   const prd = fs.existsSync(prdPath) ? fs.readFileSync(prdPath, 'utf8') : '';
   // Known = scaffolded folders ∪ stories declared in the PRD table. Planned edges
   // to a not-yet-scaffolded but declared story are valid; only truly unknown IDs dangle.

@@ -13,7 +13,7 @@ Read the story folder:
 
 - `ADR.md`
 - `specs/spec_*.md`
-- relevant `.tif/docs/PRD.md`, `ARCHI.md`, and `CONFIG.md`
+- relevant `.matt-matt/docs/PRD.md`, `ARCHI.md`, and `CONFIG.md`
 
 ## Workflow
 
@@ -24,7 +24,7 @@ Read the story folder:
 5. Confirm every consumed contract is provided by one spec or explicitly marked external.
 6. Confirm there are no extra, missing, or ambiguous inputs/outputs.
 7. Confirm dependency order and safe parallel groups.
-8. Run `scripts/check-tif-state.sh .`.
+8. Run `scripts/check-matt-matt-state.sh .`.
 
 ## Contract Shape
 
@@ -32,7 +32,7 @@ Use this schema:
 
 ```json
 {
-  "schema_version": "tif.contracts.v1",
+  "schema_version": "matt-matt.contracts.v1",
   "story_id": "story_001",
   "contracts": [
     {
@@ -65,7 +65,7 @@ Fix the specs first, then rerun contract design.
 ## Contract Staleness Hash
 
 After writing `contracts.json`, stamp its `spec_contracts_sha` field with
-`node <tif-root>/scripts/contracts-hash.mjs <story-dir> --write`, which computes the
+`node <matt-matt-root>/scripts/contracts-hash.mjs <story-dir> --write`, which computes the
 hash and writes it into `contracts.json` in place (drop `--write` to just print it).
 Staleness is then judged by this content hash (specs' `provides`/`consumes`), not file
 mtime — so editing non-contract fields like `passes` never falsely reports the
