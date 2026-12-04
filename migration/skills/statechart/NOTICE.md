@@ -5,7 +5,7 @@ Adapted from Lauren Tan's pstack statechart skill in
 Imported at commit `e58dd043600587dbaf58ba315e7f2b38373eeb43`.
 
 The checker, launcher, diagram generator, rendering reference and upstream
-tests are included. Local instructions allow matt-matt to invoke the skill
+tests are included. Local instructions allow matthod to invoke the skill
 when state analysis serves the requested task, ground models in source and
 requirements, honor static-only requests, and use a local Java/TLC cache.
 Mermaid text and reports are directly usable in Codex; image export is optional.

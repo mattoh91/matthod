@@ -9,8 +9,8 @@ description: Recall verified project knowledge when starting or resuming work, a
 
 Read project instructions and the active spec/ticket first. Find existing memory,
 navigation notes, glossary, and relevant ADRs using targeted paths and searches.
-Use the existing approved memory format; legacy matt-matt memory may be a source but
-does not impose matt-matt's workflow or completion flags on the new task.
+Use the existing approved memory format. Older memory under `~/.matthod/memory/`
+may be a source, but it does not impose its old workflow or completion flags.
 
 Retrieve a small task-relevant set of pointers and lessons, initially no more
 than about 1,500 tokens. Check the current Git diff and referenced source/tests

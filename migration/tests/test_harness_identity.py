@@ -11,20 +11,18 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class HarnessIdentityTests(unittest.TestCase):
     def test_host_manifests_use_new_name(self):
-        for name in ("package.json", ".codex-plugin/plugin.json",
-                     ".claude-plugin/plugin.json", "gemini-extension.json"):
-            with self.subTest(path=name):
-                data = json.loads((ROOT / name).read_text())
-                self.assertEqual(data["name"], "matt-matt")
-        for name in (".agents/plugins/marketplace.json", ".claude-plugin/marketplace.json"):
-            data = json.loads((ROOT / name).read_text())
-            self.assertEqual(data["plugins"][0]["name"], "matt-matt")
+        data = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
+        self.assertEqual(data["name"], "matthod")
+        for name in ("composerIcon", "logo"):
+            self.assertTrue((ROOT / data["interface"][name]).is_file())
+        data = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+        self.assertEqual(data["plugins"][0]["name"], "matthod")
 
     def test_codex_packages_only_standalone_additions(self):
         data = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
         self.assertEqual(data["skills"], "./migration/skills/")
         directory = ROOT / data["skills"]
-        expected = {"matt-matt", "matt-matt-retro", "setup-verification", "maintain-verification",
+        expected = {"matthod", "matthod-retro", "setup-verification", "maintain-verification",
                     "brownfield-baseline", "recall-and-learn", "devils-advocate",
                     "summon-council", "jev-decisions", "statechart"}
         self.assertEqual({p.name for p in directory.iterdir() if p.is_dir()}, expected)
@@ -33,7 +31,7 @@ class HarnessIdentityTests(unittest.TestCase):
 
     def test_router_playbooks_are_reachable_in_a_standalone_install(self):
         manifest = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
-        skill = (ROOT / manifest["skills"] / "matt-matt").resolve()
+        skill = (ROOT / manifest["skills"] / "matthod").resolve()
         entry = skill / "SKILL.md"
 
         def local_targets(doc):
@@ -57,10 +55,10 @@ class HarnessIdentityTests(unittest.TestCase):
 
     def test_named_routes_resolve_to_standalone_skills(self):
         skills = ROOT / "migration/skills"
-        router = skills / "matt-matt"
+        router = skills / "matthod"
         routes = set(re.findall(r"^\|[^\n|]+\| `\$([\w-]+)` \|$",
                                 (router / "SKILL.md").read_text(), re.MULTILINE))
-        self.assertLessEqual({"matt-matt-retro", "setup-verification", "maintain-verification",
+        self.assertLessEqual({"matthod-retro", "setup-verification", "maintain-verification",
                              "statechart"}, routes)
         for name in routes:
             with self.subTest(skill=name):
@@ -81,9 +79,15 @@ class HarnessIdentityTests(unittest.TestCase):
                      "migration/tests/integration/fixtures/retro.json"):
             self.assertNotIn("context-memory", (ROOT / name).read_text())
 
-    def test_legacy_project_hooks_are_not_active(self):
-        data = json.loads((ROOT / ".codex/hooks.json").read_text())
-        self.assertEqual(data, {"hooks": {}})
+    def test_tif_harness_is_removed(self):
+        for name in ("skills", "commands", "hooks", "scripts", "agents", "tests",
+                     ".claude-plugin", ".codex", ".opencode", ".matthod", ".tif",
+                     "package.json", "gemini-extension.json", "GEMINI.md"):
+            with self.subTest(path=name):
+                self.assertFalse((ROOT / name).exists())
+        skills = ROOT / "migration/skills"
+        self.assertFalse((skills / "matt-matt").exists())
+        self.assertFalse((skills / "matt-matt-retro").exists())
 
     def test_readme_distinguishes_existing_coverage_and_proposed_extensions(self):
         content = (ROOT / "README.md").read_text()

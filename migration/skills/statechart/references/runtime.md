@@ -5,10 +5,10 @@ later, or Deno 2 or later. It also needs Java 11 or later and TLC. Runtime code
 uses the platform libraries. The package's npm dependencies support its tests.
 
 Use an existing `TLA2TOOLS` path and `JAVA` executable when provided.
-For the matt-matt Codex installation, check these cached files first.
+For the matthod Codex installation, check these cached files first.
 
 ```sh
-runtime_dir="${XDG_CACHE_HOME:-$HOME/.cache}/matt-matt/statechart"
+runtime_dir="${XDG_CACHE_HOME:-$HOME/.cache}/matthod/statechart"
 TLA2TOOLS="$runtime_dir/tla2tools.jar" JAVA="$runtime_dir/java" \
   <skill-dir>/scripts/statechart SPEC.tla --out NEW_OUTPUT_DIR
 ```

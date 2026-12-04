@@ -6,7 +6,7 @@ description: Establish existing project behavior and a regression baseline befor
 # Brownfield Baseline
 
 Use the project's existing specs, tickets, decisions, and test commands. Do not
-require a new PRD, a matt-matt story folder, or a second implementation plan.
+require a new PRD, a story folder, or a second implementation plan.
 Reuse a recorded baseline when its source/diff, fixtures/environment, journeys,
 and commands are still relevant. Inspect subsequent changes and refresh only the
 affected checks or uncovered risks; state stale or unavailable evidence clearly.

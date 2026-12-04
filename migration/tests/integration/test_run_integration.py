@@ -97,10 +97,10 @@ class HarnessTests(unittest.TestCase):
         harness.write_text(repo / '__pycache__/app.pyc', 'cache')
         harness.write_text(repo / 'test_app.pyc', 'cache')
         self.assertEqual(harness.snapshot(repo), state['files'])
-        harness.write_text(repo / '.matt-matt/plan.md', 'unapproved plan')
+        harness.write_text(repo / '.matthod/plan.md', 'unapproved plan')
         (repo / 'external').symlink_to('/etc/hosts')
         snapshot = harness.snapshot(repo)
-        self.assertIn('.matt-matt/plan.md', snapshot)
+        self.assertIn('.matthod/plan.md', snapshot)
         self.assertTrue(snapshot['external'].startswith('SYMLINK:'))
 
     def test_real_fix_and_added_regression_have_independent_green_and_red_capability(self):

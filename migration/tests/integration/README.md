@@ -36,7 +36,7 @@ python3 -B run_integration.py --case pr
 python3 -B run_integration.py --case retro
 ```
 
-The default output root is `/private/tmp/matt-matt-integration-runs`. A fresh normal
+The default output root is `/private/tmp/matthod-integration-runs`. A fresh normal
 session uses the current app CLI, the configured default model, low reasoning,
 workspace-write, no approval escalation, and invocation-only Atlassian disablement.
 Other temporary roots and network-enabled sandbox commands are excluded. The
@@ -47,7 +47,7 @@ timeout. The runner reserves at most one initial live attempt per case/output ro
 
 ```sh
 python3 -B run_integration.py --case bug \
-  --retest-of /private/tmp/matt-matt-integration-runs/bug-EXAMPLE/report.json \
+  --retest-of /private/tmp/matthod-integration-runs/bug-EXAMPLE/report.json \
   --repair-reason 'Exact regression was not retained; retest only its repair'
 ```
 

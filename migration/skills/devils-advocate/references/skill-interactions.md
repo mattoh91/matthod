@@ -21,7 +21,7 @@ re-ingestion, changed external services, or stale/missing evidence require an
 updated baseline or an explicit limitation before those operations proceed.
 
 Record updates in the existing spec/ticket or baseline document. No duplicate
-PRD, matt-matt story tree, or second implementation plan. If expected business behavior
+PRD, story tree, or second implementation plan. If expected business behavior
 is unresolved, ask a focused question; do not invent an approval.
 
 ## Implementation and Delegation
@@ -50,7 +50,7 @@ suite during the repair loop is unnecessary when the failure is already known.
 
 Matt's `code-review` supplies Standards/Spec evidence where the implementation
 workflow calls it or when requested. The installed team `pr-review` is separate
-from the generic matt-matt path: preserve its installation, rubric, severity,
+from the generic matthod path: preserve its installation, rubric, severity,
 verdict, and output wherever project/team policy requires it.
 
 For the same unchanged scope, reuse verified findings and test evidence across

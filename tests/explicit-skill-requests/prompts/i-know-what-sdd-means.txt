@@ -1,8 +1,0 @@
-I have my story specs and contracts ready under .matt-matt/plans/story_001_auth/.
-
-I want to use subagent-driven-development to execute it. That means:
-- Dispatch fresh subagents for dependency-ready specs with non-overlapping contracts
-- Review the output between phases
-- Keep iteration fast within this conversation
-
-Let's start - please read the spec set and begin dispatching subagents for the first incomplete phase.

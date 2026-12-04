@@ -20,7 +20,7 @@ import uuid
 
 
 SOURCE_ROOT = Path(__file__).resolve().parent
-DEFAULT_OUTPUT_ROOT = Path('/private/tmp/matt-matt-integration-runs')
+DEFAULT_OUTPUT_ROOT = Path('/private/tmp/matthod-integration-runs')
 OUTPUT_ROOT = DEFAULT_OUTPUT_ROOT
 CLI = Path('/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex')
 CASES = ('brownfield', 'bug', 'pr', 'retro')

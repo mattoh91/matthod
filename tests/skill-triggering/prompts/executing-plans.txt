@@ -1,1 +1,0 @@
-I have matt-matt story specs under .matt-matt/plans/story_001_auth/specs/ with contracts.json ready. Please implement the next incomplete spec.

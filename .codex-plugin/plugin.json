@@ -1,13 +1,13 @@
 {
-  "name": "matt-matt",
+  "name": "matthod",
   "version": "5.4.0+codex.20260902014359",
   "description": "Matthias's standalone project, review, and learning helpers alongside Matt Pocock's upstream skills.",
   "author": {
     "name": "mattoh91",
     "url": "https://github.com/mattoh91"
   },
-  "homepage": "https://github.com/mattoh91/matt-matt",
-  "repository": "https://github.com/mattoh91/matt-matt",
+  "homepage": "https://github.com/mattoh91/matthod",
+  "repository": "https://github.com/mattoh91/matthod",
   "license": "MIT",
   "keywords": [
     "swe-harness",
@@ -27,7 +27,7 @@
   ],
   "skills": "./migration/skills/",
   "interface": {
-    "displayName": "matt-matt",
+    "displayName": "matthod",
     "shortDescription": "Matt's workflow with Matthias's project and review helpers",
     "longDescription": "Pair Matt Pocock's full upstream plugin with brownfield regression baselines, evidence-grounded adversarial review, independent council perspectives, approved recall and learning, and optional bounded Jev decisions. Install upstream Matt separately; avoid duplicate standalone helper installs.",
     "developerName": "mattoh91",
@@ -39,11 +39,11 @@
     ],
     "defaultPrompt": [
       "I've got an idea for something I'd like to build.",
-      "Let's use the matt-matt development workflow."
+      "Let's use the matthod development workflow."
     ],
     "brandColor": "#F59E0B",
-    "composerIcon": "./assets/matt-matt.png",
-    "logo": "./assets/matt-matt.png",
+    "composerIcon": "./assets/matthod.png",
+    "logo": "./assets/matthod.png",
     "screenshots": []
   }
 }

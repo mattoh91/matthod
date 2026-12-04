@@ -1,35 +1,32 @@
-# matt-matt
+# matthod
 
 Matthias + Matt Pocock: Matt's development workflow, with Matthias's standalone
 add-ons for existing projects, grounded review, and approved learning.
 
-This is the successor to `tif`, not a fork of Matt's skills. The entire published
+matthod is not a fork of Matt's skills. The entire published
 `mattpocock-skills@mattpocock` plugin stays enabled and upstream-unmodified;
-retained add-ons live canonically in `migration/skills/`. There is no required
-legacy PRD, story tree, SessionStart interview, or second planning system.
+the add-ons live in `migration/skills/`. There is no required PRD, story tree,
+SessionStart interview, or second planning system.
 
-The personal skill previously called `context-memory` is now `recall-and-learn` in
-source and the user installation. Its bounded retrieval, freshness checks, and
-explicit approval before durable learning remain unchanged. Existing memory is
-preserved. The local checkout is `matt-matt`, and its GitHub origin is
-[mattoh91/matt-matt](https://github.com/mattoh91/matt-matt).
-This does not install a new `matt-matt` plugin namespace.
+matthod replaces the older `tif` harness, which is removed. Git tag `tif-final`
+keeps the last commit that contains it. The local checkout is `matthod`, and its
+GitHub origin is [mattoh91/matthod](https://github.com/mattoh91/matthod).
 
 ## The Happy Path
 
-In Codex, start with [`$matt-matt`](migration/skills/matt-matt/SKILL.md)
+In Codex, start with [`$matthod`](migration/skills/matthod/SKILL.md)
 and describe the result you want. The agent tells you which playbook or skill it
 picked and runs it. For example:
 
-- `$matt-matt Why does the export fail on old invoices? Explain only.` → investigate and stop at the explanation.
-- `$matt-matt Fix the export failure on old invoices.` → reproduce, fix, and verify.
-- `$matt-matt Review my uncommitted export fix for tenant isolation.` → review the actual patch and try to reproduce the failure.
-- `$matt-matt Continue the approved invoice-export ticket.` → recover the scope, refresh stale evidence if needed, and build.
-- `$matt-matt Set up verification for this project.` → create or extend a project-local verifier, seed a feature map and prove one journey.
-- `$matt-matt Check whether our verification recipes still work.` → drive the mapped journeys, repair confirmed drift and report any product failures.
-- `$matt-matt Simplify the exporter without changing its output.` → compare the same user journeys before and after the refactor.
-- `$matt-matt I keep correcting private imports. Catch them in CI.` → trace a past correction, put the check on the normal lint or test path, and prove it rejects the old mistake and accepts the fix.
-- `$matt-matt Check whether a cancelled job can still complete.` → model the transitions, check the rules and replay any counterexample against the code.
+- `$matthod Why does the export fail on old invoices? Explain only.` → investigate and stop at the explanation.
+- `$matthod Fix the export failure on old invoices.` → reproduce, fix, and verify.
+- `$matthod Review my uncommitted export fix for tenant isolation.` → review the actual patch and try to reproduce the failure.
+- `$matthod Continue the approved invoice-export ticket.` → recover the scope, refresh stale evidence if needed, and build.
+- `$matthod Set up verification for this project.` → create or extend a project-local verifier, seed a feature map and prove one journey.
+- `$matthod Check whether our verification recipes still work.` → drive the mapped journeys, repair confirmed drift and report any product failures.
+- `$matthod Simplify the exporter without changing its output.` → compare the same user journeys before and after the refactor.
+- `$matthod I keep correcting private imports. Catch them in CI.` → trace a past correction, put the check on the normal lint or test path, and prove it rejects the old mistake and accepts the fix.
+- `$matthod Check whether a cancelled job can still complete.` → model the transitions, check the rules and replay any counterexample against the code.
 
 You can also invoke the two verification skills directly in Codex.
 [`$setup-verification`](migration/skills/setup-verification/SKILL.md) documents
@@ -41,7 +38,7 @@ up the affected journey before a broad repo search. They use its entry points
 to focus the work and fall back to project sources when the map is missing
 or out of date.
 Build, bug fix, refactor and review use the affected entries in the
-[feature map](migration/skills/matt-matt/references/feature-map.md) when it
+[feature map](migration/skills/matthod/references/feature-map.md) when it
 exists. With no map, they use the project's existing checks.
 
 The router also uses [`$statechart`](migration/skills/statechart/SKILL.md)
@@ -53,14 +50,14 @@ model-checking results apply to the modeled rules and assumptions.
 
 The router, verification skills and statechart work without a pstack installation.
 Some checklists adapt ideas from Lauren Tan's pstack. See the
-[source and license notice](migration/skills/matt-matt/NOTICE.md).
+[source and license notice](migration/skills/matthod/NOTICE.md).
 Statechart includes pstack's checker, diagram generator and tests; its
 [notice](migration/skills/statechart/NOTICE.md) records the pinned source
 and local adaptations.
 Use a named skill directly when you want its exact workflow; the router's
 playbooks can run without silently invoking Matt's explicit-only commands.
 
-For a new project, try `$matt-matt I want to build a parcel tracker.`
+For a new project, try `$matthod I want to build a parcel tracker.`
 If the audience or first journey is unclear, the router suggests
 `grill-with-docs` and explains which decision it would help settle. When the
 work needs tickets, it checks existing tracker conventions and suggests
@@ -79,12 +76,12 @@ It reuses agreed scope, tracker conventions and verification already in place.
 | `to-tickets`, for larger work | Matt | Agree verifiable vertical slices and real blocking dependencies; no duplicate task tree. |
 | `implement` / `implement-spec` | Matt | Use `implement` for scoped work and its `tdd` loop; use `implement-spec` for a ready task graph on an integration branch, with bounded TDD workers. |
 | `code-review` | Matt | Standards and Spec evidence. Both implementation skills already invoke it: inspect that result, carry findings forward, and review later changes without repeating an unchanged pass. |
-| `devils-advocate`, when warranted | matt-matt | Challenge consequential assumptions, counterexamples, and completion evidence against the actual work and sources. |
-| `summon-council`, when requested | matt-matt | Gather independent specialist reviews for a consequential decision and reconcile findings against source and tests. |
+| `devils-advocate`, when warranted | matthod | Challenge consequential assumptions, counterexamples, and completion evidence against the actual work and sources. |
+| `summon-council`, when requested | matthod | Gather independent specialist reviews for a consequential decision and reconcile findings against source and tests. |
 | `pr` | Matt | Draft the PR body using Summary, Evidence, and Merge Danger, or the project's required template. |
 | `retro` | Matt | On request, inspect the session and propose improvements to the development environment. |
-| `matt-matt-retro` | matt-matt | Review a session, or implement and prove a safeguard when you ask to prevent a repeat. A findings-only request returns recommendations. |
-| `recall-and-learn` | matt-matt | Stage evidence-backed lessons; promote only with explicit human approval. Also retrieve fresh context when resuming. |
+| `matthod-retro` | matthod | Review a session, or implement and prove a safeguard when you ask to prevent a repeat. A findings-only request returns recommendations. |
+| `recall-and-learn` | matthod | Stage evidence-backed lessons; promote only with explicit human approval. Also retrieve fresh context when resuming. |
 
 Use the installed skill picker or `$skill-name`. Choose Matt's namespaced entry
 when names overlap, especially `mattpocock-skills:pr`. Explicit-only skills may
@@ -99,7 +96,7 @@ independent specialist perspectives are useful. The L1/L2/L3 comparison below
 maps this coverage to proposed extensions; those labels are not skill commands.
 
 **Outside this generic flow:** a team's `pr-review` remains enabled and follows
-that project's policy. It is not a matt-matt flow step or a generic gate added
+that project's policy. It is not a matthod flow step or a generic gate added
 here. The older standalone personal `pr` writer stays disabled; Matt writes PR
 bodies. Writing a body does not authorize publishing, merging, or external writes.
 
@@ -131,8 +128,8 @@ bodies. Writing a body does not authorize publishing, merging, or external write
 
 | Standalone skill | Motivation |
 | --- | --- |
-| `matt-matt` | Describe the outcome and run the matching playbook or skill. |
-| [`matt-matt-retro`](migration/skills/matt-matt-retro/SKILL.md) | Turn recurring corrections into verified checks, or ask for a retrospective with recommendations only. |
+| `matthod` | Describe the outcome and run the matching playbook or skill. |
+| [`matthod-retro`](migration/skills/matthod-retro/SKILL.md) | Turn recurring corrections into verified checks, or ask for a retrospective with recommendations only. |
 | `setup-verification` | Create the project's verifier, seed its feature map and prove a real user journey. |
 | `maintain-verification` | Check the existing verifier and map against the app and repair proven drift. |
 | `statechart` | Check lifecycle and protocol rules with TLA+ and draw Mermaid statecharts with counterexample paths. |
@@ -229,7 +226,7 @@ an example-specific extra safeguard. Disclose unavailable independent execution.
 
 ## Install And Maintain
 
-Use your checkout path below, for example `$HOME/Repos/matt-matt`.
+Use your checkout path below, for example `$HOME/Repos/matthod`.
 Install Matt once through the marketplace, not as duplicate standalone copies:
 
 ```sh
@@ -242,9 +239,9 @@ their supporting files. This example skips existing installs
 for review instead of overwriting them:
 
 ```sh
-cd "$HOME/Repos/matt-matt" || exit 1
+cd "$HOME/Repos/matthod" || exit 1
 mkdir -p "$HOME/.codex/skills" || exit 1
-for skill in matt-matt matt-matt-retro setup-verification maintain-verification statechart brownfield-baseline recall-and-learn devils-advocate summon-council jev-decisions; do
+for skill in matthod matthod-retro setup-verification maintain-verification statechart brownfield-baseline recall-and-learn devils-advocate summon-council jev-decisions; do
   src="migration/skills/$skill"
   dst="$HOME/.codex/skills/$skill"
   if [ ! -f "$src/SKILL.md" ]; then
@@ -257,6 +254,22 @@ for skill in matt-matt matt-matt-retro setup-verification maintain-verification 
 done
 ```
 
+For Claude Code, link each add-on into `~/.claude/skills/` so that the
+installed skill always matches this checkout:
+
+```sh
+cd "$HOME/Repos/matthod" || exit 1
+mkdir -p "$HOME/.claude/skills" || exit 1
+for src in "$PWD"/migration/skills/*/; do
+  dst="$HOME/.claude/skills/$(basename "$src")"
+  if [ -e "$dst" ] || [ -L "$dst" ]; then
+    printf 'Review existing install before updating: %s\n' "$dst"
+  else
+    ln -s "${src%/}" "$dst" || exit 1
+  fi
+done
+```
+
 Statechart needs a supported Node, Bun or Deno runtime, Java 11+ and TLC.
 Follow its [runtime guide](migration/skills/statechart/references/runtime.md)
 to reuse installed tools or configure the local cache. Copy the complete skill
@@ -264,37 +277,16 @@ directory, including its executable launcher and supporting files.
 
 Merge [the user AGENTS template](migration/codex-AGENTS.md) into existing
 `~/.codex/AGENTS.md`; preserve unrelated instructions and project policies.
-Verify the renamed source and installed metadata/references both use
-`recall-and-learn`, then retire the stale `context-memory` installation from
-skill discovery without deleting its approved memory. Do not leave both active.
-
-Keep the original installed plugin disabled in the user configuration:
-
-```toml
-[plugins."tif@tif-local"]
-enabled = false
-```
-
-Preserve unrelated configuration. Inspect only the project being migrated for
-old steering, standalone copies, or hooks; do not install the old SessionStart
-workflow or run a legacy sync script that could re-enable it. Start a fresh chat
-and verify skill discovery/invocation after changes. Retained legacy adapters
-are renamed/kept for compatibility, not claimed tested across hosts.
+`recall-and-learn` was previously called `context-memory`. Remove any
+`context-memory` install from skill discovery, but keep its approved memory.
+Do not leave both active. Start a fresh chat and verify skill discovery and
+invocation after changes.
 
 Refresh upstream separately with `codex plugin marketplace upgrade mattpocock`.
 For user-scope add-on updates, diff `migration/skills/<skill>/` against its
 installed directory, preserve local edits/back up the target, then merge only
-the reviewed changes and revalidate. Recheck the AGENTS merge and stale name
-retirement. Neither update path should re-enable the legacy plugin.
-
-When upgrading from the verification setup playbook, install both verification
-skills and the updated router together. Retire the old
-`matt-matt/playbooks/setup-verification.md` from the installed router after
-preserving any local edits.
-
-Install `matt-matt-retro` alongside the updated router when upgrading from
-the old `matt-matt/playbooks/retro.md` checklist. The router now opens the
-standalone skill for retrospectives and recurring corrections.
+the reviewed changes and revalidate. Recheck the AGENTS merge.
+Symlinked Claude Code installs need no update step.
 
 Use [the integration fixture runbook](migration/tests/integration/README.md) for
 test commands, setup, evidence, and transport limitations. A fixture pass is not
@@ -305,24 +297,15 @@ replace its license.
 
 ## Existing Sessions And Memory
 
-Use the new checkout path for new work. On this Mac, the old `tif` checkout path
-is a compatibility alias. The older `cutiepie` workspace is a real redirect
-directory because Codex rejects symlinked writable roots. Reopen `matt-matt` in
-the app: its existing window can cache the old workspace path even after native
-project registration is updated. Historical references keep their original paths.
-Native Codex
-history is stored under `~/.codex/sessions/` (or paginated history storage) using
-thread identifiers, not a per-repository `tif` filename to rename. Update project
-registration and display names through native APIs; preserve historical messages,
-thread IDs, approval records, and transcript contents rather than rewriting logs.
-For an old CLI chat, resume explicitly in the renamed checkout:
+The router and its retro skill were previously named `matt-matt` and
+`matt-matt-retro`, and the checkout was `~/Repos/matt-matt`. Native Codex and
+Claude Code history keeps its original paths; preserve historical messages,
+thread IDs and transcripts rather than rewriting logs. To resume an old CLI
+chat in the renamed checkout:
 
 ```sh
-codex resume <session-id> --cd "$HOME/Repos/matt-matt"
+codex resume <session-id> --cd "$HOME/Repos/matthod"
 ```
 
-Legacy file memory moves to `~/.matt-matt/`, with an old-root compatibility alias.
-Keep approved and candidate records separate. Preserve Claude's original session
-files; copy only project memory into the new project memory location, checking
-for collisions instead of replacing newer files. A fresh chat may ask you to
-approve the new checkout path; old hook approval hashes are not transferred.
+Older file memory is in `~/.matthod/memory/`. Keep approved and candidate
+records separate. A fresh chat may ask you to approve the new checkout path.

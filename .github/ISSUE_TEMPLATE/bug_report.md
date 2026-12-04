@@ -16,21 +16,21 @@ add a comment or reaction to the existing one instead.
 
 | Field | Value |
 |-------|-------|
-| matt-matt version | |
+| matthod version | |
 | Harness (Claude Code, Cursor, etc.) | |
 | Harness version | |
 | Model | |
 | OS + shell | |
 
-## Is this a matt-matt issue or a platform issue?
-<!-- matt-matt is a plugin. Some reported "bugs" are actually issues
+## Is this a matthod issue or a platform issue?
+<!-- matthod is a plugin. Some reported "bugs" are actually issues
      in the underlying platform or model. If you're not sure, try
-     reproducing without matt-matt installed.
+     reproducing without matthod installed.
 
-     If the problem persists without matt-matt, file the issue with
+     If the problem persists without matthod, file the issue with
      your platform instead. -->
 
-- [ ] I confirmed this issue does not occur without matt-matt installed
+- [ ] I confirmed this issue does not occur without matthod installed
 
 ## What happened?
 <!-- Be specific. "It doesn't work" is not a bug report. -->

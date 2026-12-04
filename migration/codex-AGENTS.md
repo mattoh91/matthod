@@ -1,4 +1,4 @@
-# matt-matt Development Defaults
+# matthod Development Defaults
 
 Apply these defaults to software development, alongside the project's own
 instructions. They do not authorize external publishing, production writes,

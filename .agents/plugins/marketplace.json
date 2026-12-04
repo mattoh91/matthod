@@ -1,11 +1,11 @@
 {
-  "name": "matt-matt-local",
+  "name": "matthod-local",
   "interface": {
-    "displayName": "matt-matt Local"
+    "displayName": "matthod Local"
   },
   "plugins": [
     {
-      "name": "matt-matt",
+      "name": "matthod",
       "source": {
         "source": "local",
         "path": "./"
