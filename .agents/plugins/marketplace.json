@@ -1,11 +1,11 @@
 {
-  "name": "tif-local",
+  "name": "matthod-local",
   "interface": {
-    "displayName": "Tif Local"
+    "displayName": "matthod Local"
   },
   "plugins": [
     {
-      "name": "tif",
+      "name": "matthod",
       "source": {
         "source": "local",
         "path": "./"

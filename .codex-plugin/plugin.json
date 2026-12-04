@@ -1,13 +1,13 @@
 {
-  "name": "tif",
-  "version": "5.3.1",
-  "description": "A personal cross-harness SWE workflow plugin: PRD stories, story specs/contracts, memory, build/review, documentation, cleanup, and scaffold helpers.",
+  "name": "matthod",
+  "version": "5.4.0+codex.20260902014359",
+  "description": "Matthias's standalone project, review, and learning helpers alongside Matt Pocock's upstream skills.",
   "author": {
     "name": "mattoh91",
     "url": "https://github.com/mattoh91"
   },
-  "homepage": "https://github.com/mattoh91/tif",
-  "repository": "https://github.com/mattoh91/tif",
+  "homepage": "https://github.com/mattoh91/matthod",
+  "repository": "https://github.com/mattoh91/matthod",
   "license": "MIT",
   "keywords": [
     "swe-harness",
@@ -22,14 +22,13 @@
     "review",
     "multi-agent-adapter",
     "poc-mvp",
-    "brewery-client",
     "workflow"
   ],
-  "skills": "./skills/",
+  "skills": "./migration/skills/",
   "interface": {
-    "displayName": "Tif",
-    "shortDescription": "Structured SWE harness workflows for Codex and Claude Code",
-    "longDescription": "Use Tif to guide agent work through project intake, PRD stories, story-local specs/contracts/ADRs, research enrichment, architecture artifacts, internal TDD, memory, debugging, multi-agent adapter dispatch, build/review workflows, documentation, cleanup, and scaffolded Brewery/GenAI Gateway client setup.",
+    "displayName": "matthod",
+    "shortDescription": "Matt's workflow with Matthias's project and review helpers",
+    "longDescription": "Pair Matt Pocock's full upstream plugin with brownfield regression baselines, evidence-grounded adversarial review, independent council perspectives, approved recall and learning, and optional bounded Jev decisions. Install upstream Matt separately; avoid duplicate standalone helper installs.",
     "developerName": "mattoh91",
     "category": "Coding",
     "capabilities": [
@@ -39,11 +38,11 @@
     ],
     "defaultPrompt": [
       "I've got an idea for something I'd like to build.",
-      "Let's scaffold a Tif project workflow."
+      "Let's use the matthod development workflow."
     ],
     "brandColor": "#F59E0B",
-    "composerIcon": "./assets/tif.png",
-    "logo": "./assets/tif.png",
+    "composerIcon": "./assets/matthod.png",
+    "logo": "./assets/matthod.png",
     "screenshots": []
   }
 }

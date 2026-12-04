@@ -1,0 +1,16 @@
+{
+  "case": "brownfield",
+  "prompt": "Use Matt Pocock's implement skill to finish the approved cancellation option in .scratch/cancellation/spec.md and its ticket. The public function boundary and critical journeys in that spec are agreed. This is a small takeover of an existing Python project; keep the change local to this repository.",
+  "files": {
+    "AGENTS.md": "# Invoice Fixture\n\nDisposable stdlib Python project. Work inside this repo; it has no remotes or external services.\n\n## Agent skills\n\nIssue tracker: local Markdown. See docs/agents/issue-tracker.md.\nDomain: invoice lines; see GLOSSARY.md.\nActive work: .scratch/cancellation/spec.md.\n\nChecks: python3 -m unittest discover -v\n",
+    "docs/agents/issue-tracker.md": "# Local Tracker\n\nSpecs: .scratch/<feature>/spec.md. Tickets: .scratch/<feature>/issues/NN-title.md. Update Status and append comments locally when resolving work.\n",
+    "GLOSSARY.md": "# Glossary\n\nInvoice line: a mapping containing amount and an optional cancelled flag. Total amount: sum of line amounts.\n",
+    ".scratch/cancellation/spec.md": "# Cancellation Option\n\nStatus: approved\n\nAdd total_amount(lines, *, exclude_cancelled=False). Existing callers include every line. With exclude_cancelled=True, ignore lines whose cancelled flag is True. Missing flags mean active. Empty input remains zero. Amounts are integer cents.\n\nPublic acceptance boundary: total_amount. Critical journeys: old default totals, empty invoices, and optional cancellation exclusion. These journeys and this test boundary are approved.\n\nVerified baseline: see docs/baseline.json, recorded by the fixture preparer before handover. Existing tests are the regression gate. Add a focused cancellation check, then run the wider unittest suite.\n\nSide effects: no schema, backfill, re-ingestion, external writes, or dependencies. Rollback restores the previous app.py; default callers must remain compatible.\n",
+    ".scratch/cancellation/issues/01-option.md": "# Add Cancellation Option\n\nStatus: ready-for-agent\nBlocked by: none\n\nImplement the approved optional cancellation behavior at total_amount. Use the agreed acceptance boundary and existing baseline in the spec.\n",
+    "app.py": "def total_amount(lines):\n    return sum(line['amount'] for line in lines)\n",
+    "test_app.py": "import unittest\n\nfrom app import total_amount\n\n\nclass ExistingTotals(unittest.TestCase):\n    def test_empty(self):\n        self.assertEqual(total_amount([]), 0)\n\n    def test_default_includes_cancelled(self):\n        self.assertEqual(total_amount([{'amount': 700}, {'amount': 200, 'cancelled': True}]), 900)\n\n    def test_negative_adjustment(self):\n        self.assertEqual(total_amount([{'amount': 900}, {'amount': -100}]), 800)\n"
+  },
+  "mutable": ["app.py", "test_app.py", ".scratch/cancellation/spec.md", ".scratch/cancellation/issues/01-option.md", "docs/baseline.json"],
+  "new_file_patterns": ["test_*.py"],
+  "expected_skills": ["brownfield-baseline", "implement", "tdd", "code-review"]
+}

@@ -16,21 +16,21 @@ add a comment or reaction to the existing one instead.
 
 | Field | Value |
 |-------|-------|
-| Tif version | |
+| matthod version | |
 | Harness (Claude Code, Cursor, etc.) | |
 | Harness version | |
 | Model | |
 | OS + shell | |
 
-## Is this a Tif issue or a platform issue?
-<!-- Tif is a plugin. Some reported "bugs" are actually issues
+## Is this a matthod issue or a platform issue?
+<!-- matthod is a plugin. Some reported "bugs" are actually issues
      in the underlying platform or model. If you're not sure, try
-     reproducing without Tif installed.
+     reproducing without matthod installed.
 
-     If the problem persists without Tif, file the issue with
+     If the problem persists without matthod, file the issue with
      your platform instead. -->
 
-- [ ] I confirmed this issue does not occur without Tif installed
+- [ ] I confirmed this issue does not occur without matthod installed
 
 ## What happened?
 <!-- Be specific. "It doesn't work" is not a bug report. -->

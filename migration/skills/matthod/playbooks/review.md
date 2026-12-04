@@ -1,0 +1,8 @@
+# Review a change
+
+Use when findings are the deliverable. Keep the reviewed files untouched unless the user also asks for repairs.
+
+1. Pin the change or consequential assumption under review and its acceptance criteria. For uncommitted work, inspect `git status --short --untracked-files=all`, the staged and unstaged diffs, and the contents of relevant new files. Include committed branch changes only when they fall within the requested comparison.
+2. For a patch, use Matt's `code-review` for Standards and Spec. Supply both reviewers with the WIP from step 1 even when the committed diff is empty. For a design or risk claim, use `devils-advocate` to test the assumption against a concrete counterexample. Use `summon-council` for requested independent perspectives. Include requirements, project rules, and check limitations. For PR readiness, cover security, algorithms and data structures, data or analytics efficiency, and overengineering proportionally. Apply team `pr-review` when required. Reuse verified findings on unchanged work.
+3. Trace each suspected defect from a reachable input to its consequence. If the project has a verification map, use the [feature map guide](../references/feature-map.md) to select affected user entry points. Otherwise use existing repository checks. Within the user's scope, rerun the strongest reproducer and applicable entry-point checks. For a static-only review, cite the source path and identify which behavior still needs execution.
+4. Report each actionable finding with its location, triggering case, impact, and supporting evidence. List unverified risks and skipped checks separately with their reasons. If the review found no defects, state the scope and checks that support that result.

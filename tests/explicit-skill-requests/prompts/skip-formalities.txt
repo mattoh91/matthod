@@ -1,3 +1,0 @@
-Story specs and contracts are at .tif/plans/story_001_auth/.
-
-subagent-driven-development, please. Don't waste time - just read the spec set and start dispatching subagents for the first incomplete implementation phase immediately.
