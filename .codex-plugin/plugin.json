@@ -22,7 +22,6 @@
     "review",
     "multi-agent-adapter",
     "poc-mvp",
-    "brewery-client",
     "workflow"
   ],
   "skills": "./migration/skills/",
