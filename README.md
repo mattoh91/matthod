@@ -8,7 +8,7 @@ matthod is not a fork of Matt's skills. The entire published
 the add-ons live in `migration/skills/`. There is no required PRD, story tree,
 SessionStart interview, or second planning system.
 
-matthod replaces the older `tif` harness, which is removed. Git tag `tif-final`
+matthod replaces the older `tif` harness, which is removed. Git tag `pre-matthod`
 keeps the last commit that contains it. The local checkout is `matthod`, and its
 GitHub origin is [mattoh91/matthod](https://github.com/mattoh91/matthod).
 

@@ -13,7 +13,7 @@ Adopt existing approved plans and test boundaries on brownfield work. Use
 `brownfield-baseline` when current regression evidence or operational risks are
 missing; ask targeted business questions only for unresolved intent.
 
-The old `tif` harness is removed. Git tag `tif-final` keeps its last full copy.
+The old `tif` harness is removed. Git tag `pre-matthod` keeps its last full copy.
 Do not restore its hooks, commands, or story workflow, and do not install
 duplicate copies of these skills. Preserve unrelated user changes.
 
