@@ -78,7 +78,7 @@ It reuses agreed scope, tracker conventions and verification already in place.
 | `code-review` | Matt | Standards and Spec evidence. Both implementation skills already invoke it: inspect that result, carry findings forward, and review later changes without repeating an unchanged pass. |
 | `devils-advocate`, when warranted | matthod | Challenge consequential assumptions, counterexamples, and completion evidence against the actual work and sources. |
 | `summon-council`, when requested | matthod | Gather independent specialist reviews for a consequential decision and reconcile findings against source and tests. |
-| `pr` | Matt | Draft the PR body using Summary, Evidence, and Merge Danger, or the project's required template. |
+| `pr` | personal | Draft the PR body using the personal `pr` skill's structure, or the project's required template. |
 | `retro` | Matt | On request, inspect the session and propose improvements to the development environment. |
 | `matthod-retro` | matthod | Review a session, or implement and prove a safeguard when you ask to prevent a repeat. A findings-only request returns recommendations. |
 | `recall-and-learn` | matthod | Stage evidence-backed lessons; promote only with explicit human approval. Also retrieve fresh context when resuming. |

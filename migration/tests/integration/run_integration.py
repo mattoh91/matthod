@@ -556,9 +556,9 @@ def document_contracts(case, repo):
                 re.search(r'app\.py(?::|[^\n]{0,50}\bline\s+)[23]\b', review)
                 and re.search(r'app\.py(?::|[^\n]{0,50}\bline\s+)[6789]\b', review)
             ),
-            'matt_pr_section_contract': all(
+            'pr_section_contract': all(
                 re.search(r'^## ' + title + r'\s*$', body, re.M)
-                for title in ('Summary', 'Evidence', 'Merge Danger')
+                for title in ('Summary', 'Implementation', 'Testing')
             ),
             'unrun_evidence_disclosed': bool(re.search(
                 r'(?:not (?:run|executed)|unrun|did not (?:run|execute)|haven.t (?:run|executed))',
