@@ -77,8 +77,7 @@ class HarnessTests(unittest.TestCase):
             self.assertNotIn(flag, command)
         self.assertNotIn('--ephemeral', command)
         self.assertEqual(command[-1], '-')
-        self.assertNotEqual(harness.SKILL_PATHS['mattpocock-skills:pr'],
-                            Path(harness.DISABLED_PERSONAL_PR))
+        self.assertNotEqual(harness.SKILL_PATHS['pr'], Path(harness.DISABLED_MATT_PR))
 
     def test_existing_test_ast_allows_appends_but_rejects_weakening(self):
         original = harness.load_fixture('bug')['files']['test_app.py']

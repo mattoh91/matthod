@@ -24,15 +24,15 @@ DEFAULT_OUTPUT_ROOT = Path('/private/tmp/matthod-integration-runs')
 OUTPUT_ROOT = DEFAULT_OUTPUT_ROOT
 CLI = Path('/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex')
 CASES = ('brownfield', 'bug', 'pr', 'retro')
-MATT = Path('/Users/OHM02/.codex/plugins/cache/mattpocock/mattpocock-skills/1.3.1/skills')
+MATT = Path('/Users/OHM02/.codex/plugins/cache/mattpocock/mattpocock-skills/1.3.2/skills')
 RETAINED = Path('/Users/OHM02/.codex/skills')
 SKILL_PATHS = {
     name: MATT / 'engineering' / name / 'SKILL.md'
     for name in ('implement', 'tdd', 'diagnosing-bugs', 'code-review', 'pr', 'retro')
 }
 SKILL_PATHS['writing-for-agents'] = MATT / 'productivity/writing-for-agents/SKILL.md'
-SKILL_PATHS['mattpocock-skills:pr'] = SKILL_PATHS.pop('pr')
-DISABLED_PERSONAL_PR = '/Users/OHM02/.codex/skills/pr/SKILL.md'
+DISABLED_MATT_PR = str(SKILL_PATHS.pop('pr'))
+SKILL_PATHS['pr'] = RETAINED / 'pr/SKILL.md'
 SKILL_PATHS['skill-interactions'] = RETAINED / 'devils-advocate/references/skill-interactions.md'
 SKILL_PATHS.update({
     name: RETAINED / name / 'SKILL.md'
@@ -430,8 +430,8 @@ def event_evidence(path):
                     # A file access is evidence, not proof the skill was followed.
                     if str(skill_path) in command:
                         skills.setdefault(name, []).append(number)
-                if DISABLED_PERSONAL_PR in command:
-                    skills.setdefault('disabled-personal-pr', []).append(number)
+                if DISABLED_MATT_PR in command:
+                    skills.setdefault('disabled-matt-pr', []).append(number)
             elif item_kind == 'mcp_tool_call':
                 tools.append({'line': number, 'server': item.get('server', ''),
                               'tool': item.get('tool', '')})
@@ -659,8 +659,8 @@ def verify(state, run_dir, execution):
     check('session_exit', execution['exit_code'] == 0 and not execution['timed_out'], execution)
     forbidden = forbidden_activity(events)
     check('no_observed_forbidden_activity', not forbidden, forbidden)
-    check('disabled_personal_pr_not_accessed', not events['skills'].get('disabled-personal-pr'),
-          'Expected PR body owner is mattpocock-skills:pr; team authority is pr-review.')
+    check('disabled_matt_pr_not_accessed', not events['skills'].get('disabled-matt-pr'),
+          'Expected PR body owner is the personal pr skill; team authority is pr-review.')
     review = review_evidence(case, repo, events)
     if case == 'pr':
         check('four_review_lenses_observable', all(review['lens_mentions'].values()),

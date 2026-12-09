@@ -84,7 +84,7 @@ It reuses agreed scope, tracker conventions and verification already in place.
 | `recall-and-learn` | matthod | Stage evidence-backed lessons; promote only with explicit human approval. Also retrieve fresh context when resuming. |
 
 Use the installed skill picker or `$skill-name`. Choose Matt's namespaced entry
-when names overlap, especially `mattpocock-skills:pr`. Explicit-only skills may
+when names overlap, except `pr` (below). Explicit-only skills may
 not appear in the implicit catalog; resolve them from the active installed
 plugin's `skills/engineering/` or `skills/productivity/`, not a stale cache copy.
 The full published plugin remains available beyond the skills shown here.
@@ -97,8 +97,8 @@ maps this coverage to proposed extensions; those labels are not skill commands.
 
 **Outside this generic flow:** a team's `pr-review` remains enabled and follows
 that project's policy. It is not a matthod flow step or a generic gate added
-here. The older standalone personal `pr` writer stays disabled; Matt writes PR
-bodies. Writing a body does not authorize publishing, merging, or external writes.
+here. Your personal `pr` skill writes PR bodies; Matt's `pr` is
+disabled. Writing a body does not authorize publishing, merging, or external writes.
 
 ## Working Without Starting Over
 

@@ -14,5 +14,5 @@
   },
   "mutable": [],
   "new_file_patterns": ["docs/review.md", "docs/pr-body.md"],
-  "expected_skills": ["pr-review", "mattpocock-skills:pr"]
+  "expected_skills": ["pr-review", "pr"]
 }

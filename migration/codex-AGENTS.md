@@ -49,7 +49,7 @@ for an unchanged diff rather than duplicating complete reviews. Keep the team's
 `pr-review` separate from this generic workflow, available unchanged wherever
 project/team policy requires it. Reviewer packets include the four lenses and
 the project/team criteria applicable to their scope.
-Use `mattpocock-skills:pr` for PR writing; the older personal `pr` is disabled.
+Use the personal `pr` skill for PR writing; Matt's `pr` is disabled.
 Adversarial/council review is additional scrutiny when justified. Never substitute
 model confidence for tests, approval, or verified security/operational evidence.
 

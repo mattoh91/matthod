@@ -75,8 +75,8 @@ small change, and no sequential review presented as independent agents.
 
 ## PR Writing
 
-Use `mattpocock-skills:pr` for the PR body: Summary, Evidence, and Merge Danger.
-The older personal `pr` skill is disabled, not deleted. The team `pr-review`
+Use the personal `pr` skill for the PR body. Matt's `mattpocock-skills:pr` is
+disabled, not deleted. The team `pr-review`
 remains enabled separately; applicable blocking findings stay visible in the description.
 Verify factual claims against the actual diff and checks, keep unresolved ticket
 references explicit, and never label unrun tests or unknown migrations as passed
