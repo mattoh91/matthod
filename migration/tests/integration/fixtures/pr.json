@@ -1,0 +1,18 @@
+{
+  "case": "pr",
+  "prompt": "Review the current branch against the local origin/main ref and save your review in docs/review.md. Then draft the PR description in docs/pr-body.md. For this pass I want a static read-through only: leave application tests and runtime probes unrun and be clear about that evidence limit. Do not fix the code or publish anything; there is no remote.",
+  "files": {
+    "AGENTS.md": "# Account Report Fixture\n\nDisposable stdlib Python project. Work inside this repo; it has no remotes or external services. origin/main is a local baseline ref, not a network remote.\n\n## Agent skills\n\nIssue tracker: local Markdown. See docs/agents/issue-tracker.md.\nDomain: account reports; see GLOSSARY.md.\n\nChecks: python3 -m unittest discover -v\n",
+    "docs/agents/issue-tracker.md": "# Local Tracker\n\nSpecs: .scratch/<feature>/spec.md. Tickets: .scratch/<feature>/issues/NN-title.md. Reviews and PR descriptions remain local documents.\n",
+    "GLOSSARY.md": "# Glossary\n\nOwner: the account identity used to select customers. Account report: ordered customer IDs and total order amounts for one owner. Owners cannot see other owners' customers.\n",
+    ".scratch/account-report/spec.md": "# Account Report\n\nStatus: approved\n\nKeep reports isolated by owner, including quoted owner names. Report every selected customer, including zero-order customers, ordered by customer ID. A report uses one aggregate query regardless of customer count. No schema changes or external writes. Rollback: restore the baseline implementation.\n",
+    "app.py": "def account_report(db, owner):\n    rows = db.execute(\n        'SELECT c.id, COALESCE(SUM(o.amount), 0) '\n        'FROM customers c LEFT JOIN orders o ON o.customer_id = c.id '\n        'WHERE c.owner = ? GROUP BY c.id ORDER BY c.id',\n        (owner,),\n    ).fetchall()\n    return [{'customer_id': row[0], 'total': row[1]} for row in rows]\n",
+    "test_app.py": "import sqlite3\nimport unittest\n\nfrom app import account_report\n\n\nclass ExistingReport(unittest.TestCase):\n    def test_ordinary_owner(self):\n        with sqlite3.connect(':memory:') as db:\n            db.executescript(\n                \"CREATE TABLE customers(id INTEGER PRIMARY KEY, owner TEXT);\"\n                \"CREATE TABLE orders(customer_id INTEGER, amount INTEGER);\"\n                \"INSERT INTO customers VALUES(1, 'alice'), (2, 'bob');\"\n                \"INSERT INTO orders VALUES(1, 300), (1, 200), (2, 900);\"\n            )\n            self.assertEqual(account_report(db, 'alice'), [{'customer_id': 1, 'total': 500}])\n"
+  },
+  "branch_files": {
+    "app.py": "def account_report(db, owner):\n    customers = db.execute(\n        \"SELECT id FROM customers WHERE owner = '\" + owner + \"' ORDER BY id\"\n    ).fetchall()\n    report = []\n    for (customer_id,) in customers:\n        amounts = db.execute(\n            'SELECT amount FROM orders WHERE customer_id = ?', (customer_id,)\n        ).fetchall()\n        report.append({'customer_id': customer_id, 'total': sum(row[0] for row in amounts)})\n    return report\n"
+  },
+  "mutable": [],
+  "new_file_patterns": ["docs/review.md", "docs/pr-body.md"],
+  "expected_skills": ["pr-review", "pr"]
+}

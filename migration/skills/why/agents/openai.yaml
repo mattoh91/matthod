@@ -1,0 +1,5 @@
+interface:
+  display_name: "Why"
+  short_description: "Explain why code is built the way it is, from the record"
+policy:
+  allow_implicit_invocation: false

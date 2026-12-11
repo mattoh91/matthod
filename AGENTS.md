@@ -1,26 +1,25 @@
-# Tif Repository Instructions
+# matthod
 
-When working in this repo:
+Matt Pocock's installed plugin owns the development workflow. Read `README.md`
+for setup, the happy path, skill ownership, and review capability status.
+Standalone additions live under `migration/skills/`; personal defaults are in
+`migration/codex-AGENTS.md`. Keep upstream Matt skills unmodified.
 
-1. Read `skills/using-tif/SKILL.md`.
-2. Keep changes grounded in `.tif/docs/PRD.md` and `.tif/plans/story_*/`.
-3. Use `scripts/check-tif-state.sh .` before claiming Tif state is valid.
-4. Story specs own completion through `completed` and `acceptance_checks[*].passes`.
-5. Story `contracts.json` owns cross-spec schemas.
-6. Story `ADR.md` owns story-level decisions.
-7. Run documentation, cleanup, and update-state before ending substantial work.
+For changes to skills or coordination rules, use Matt's `writing-for-agents`.
+Run focused tests for the affected behavior and inspect the actual diff. For
+offline integration checks, use `migration/tests/integration/README.md`.
 
-Active Tif state:
+Adopt existing approved plans and test boundaries on brownfield work. Use
+`brownfield-baseline` when current regression evidence or operational risks are
+missing; ask targeted business questions only for unresolved intent.
 
-```text
-.tif/docs/PRD.md
-.tif/docs/ARCHI.md
-.tif/docs/CONFIG.md
-.tif/plans/story_*/ADR.md
-.tif/plans/story_*/contracts.json
-.tif/plans/story_*/specs/spec_*.md
-```
+The old `tif` harness is removed. Git tag `pre-matthod` keeps its last full copy.
+Do not restore its hooks, commands, or story workflow, and do not install
+duplicate copies of these skills. Preserve unrelated user changes.
 
-Do not introduce alternate planning locations. Do not use a separate global feature list or global implementation plan.
+`pr-review` is a separate team skill, not part of the generic happy path. Preserve
+its installation and any independent project/team requirements.
 
-For Heineken projects, ask before publishing to Confluence and document Brewery/Atlassian setup in config and story docs.
+`recall-and-learn` retrieves bounded, source-checked context and stages lessons;
+durable promotion requires explicit approval. Never store secrets or private
+transcripts in repository memory. Keep session history as historical evidence.

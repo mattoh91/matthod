@@ -1,0 +1,5 @@
+interface:
+  display_name: "In Your Own Words"
+  short_description: "Restate your goals and problem in the agent's words"
+policy:
+  allow_implicit_invocation: false
