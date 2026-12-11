@@ -49,9 +49,7 @@ suite during the repair loop is unnecessary when the failure is already known.
 ## Review and Readiness
 
 Matt's `code-review` supplies Standards/Spec evidence where the implementation
-workflow calls it or when requested. The installed team `pr-review` is separate
-from the generic matthod path: preserve its installation, rubric, severity,
-verdict, and output wherever project/team policy requires it.
+workflow calls it or when requested.
 
 For the same unchanged scope, reuse verified findings and test evidence across
 these reviews; do not run a second exhaustive pass merely to change headings.
@@ -76,8 +74,7 @@ small change, and no sequential review presented as independent agents.
 ## PR Writing
 
 Use the personal `pr` skill for the PR body. Matt's `mattpocock-skills:pr` is
-disabled, not deleted. The team `pr-review`
-remains enabled separately; applicable blocking findings stay visible in the description.
+disabled, not deleted. Applicable blocking findings stay visible in the description.
 Verify factual claims against the actual diff and checks, keep unresolved ticket
 references explicit, and never label unrun tests or unknown migrations as passed
 or safe. Prefer the project's required PR template when one exists. A local

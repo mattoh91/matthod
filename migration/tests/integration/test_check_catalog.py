@@ -10,8 +10,8 @@ class CatalogTests(unittest.TestCase):
     def skills(self):
         home = Path.home() / ".codex/skills"
         return [
-            {"name": "pr-review", "path": str(home / "pr-review/SKILL.md"), "enabled": True},
-            {"name": "pr", "path": "/cache/mattpocock-skills/1/skills/engineering/pr/SKILL.md", "enabled": True},
+            {"name": "pr", "path": str(home / "pr/SKILL.md"), "enabled": True},
+            {"name": "pr", "path": "/cache/mattpocock-skills/1/skills/engineering/pr/SKILL.md", "enabled": False},
             {"name": "recall-and-learn", "path": str(home / "recall-and-learn/SKILL.md"), "enabled": True},
         ]
 

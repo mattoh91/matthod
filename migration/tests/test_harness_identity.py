@@ -98,7 +98,7 @@ class HarnessIdentityTests(unittest.TestCase):
                        "identical instructions", "line by line", "source-checked",
                        "inferred, or assumed", "Brand-new final cohort"):
             self.assertIn(phrase, content)
-        self.assertIn("Outside this generic flow", content)
+        self.assertIn("Writing a body does not authorize publishing", content)
 
     def test_current_document_links_resolve(self):
         content = (ROOT / "README.md").read_text()

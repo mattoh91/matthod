@@ -17,9 +17,6 @@ The old `tif` harness is removed. Git tag `pre-matthod` keeps its last full copy
 Do not restore its hooks, commands, or story workflow, and do not install
 duplicate copies of these skills. Preserve unrelated user changes.
 
-`pr-review` is a separate team skill, not part of the generic happy path. Preserve
-its installation and any independent project/team requirements.
-
 `recall-and-learn` retrieves bounded, source-checked context and stages lessons;
 durable promotion requires explicit approval. Never store secrets or private
 transcripts in repository memory. Keep session history as historical evidence.

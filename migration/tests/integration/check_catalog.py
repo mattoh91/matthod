@@ -31,7 +31,6 @@ def rpc(process, selector, request, timeout=35):
 def catalog_checks(skills):
     home = Path.home() / ".codex/skills"
     personal = [s for s in skills if str(s.get("path", "")) == str(home / "pr/SKILL.md")]
-    team = [s for s in skills if str(s.get("path", "")) == str(home / "pr-review/SKILL.md")]
     matt = [s for s in skills if "/mattpocock-skills/" in str(s.get("path", ""))
             and str(s.get("path", "")).endswith("/engineering/pr/SKILL.md")]
     recall = [s for s in skills if str(s.get("path", "")) == str(home / "recall-and-learn/SKILL.md")
@@ -39,9 +38,8 @@ def catalog_checks(skills):
     obsolete = [s for s in skills if str(s.get("path", "")) == str(home / "context-memory/SKILL.md")
                 or str(s.get("name", "")).split(":")[-1] == "context-memory"]
     return {
-        "personal_pr_disabled": not any(s.get("enabled") is True for s in personal),
-        "team_pr_review_enabled": any(s.get("enabled") is True for s in team),
-        "matt_pr_enabled": any(s.get("enabled") is True for s in matt),
+        "personal_pr_enabled": any(s.get("enabled") is True for s in personal),
+        "matt_pr_disabled": not any(s.get("enabled") is True for s in matt),
         "recall_and_learn_enabled": any(s.get("enabled") is True for s in recall),
         "obsolete_memory_not_active": not any(s.get("enabled") is True for s in obsolete),
     }

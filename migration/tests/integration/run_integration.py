@@ -36,7 +36,7 @@ SKILL_PATHS['pr'] = RETAINED / 'pr/SKILL.md'
 SKILL_PATHS['skill-interactions'] = RETAINED / 'devils-advocate/references/skill-interactions.md'
 SKILL_PATHS.update({
     name: RETAINED / name / 'SKILL.md'
-    for name in ('brownfield-baseline', 'recall-and-learn', 'pr-review',
+    for name in ('brownfield-baseline', 'recall-and-learn',
                  'devils-advocate', 'summon-council')
 })
 TEST_COMMAND = [sys.executable, '-I', '-m', 'unittest', 'discover', '-s', '.', '-v']
@@ -473,7 +473,6 @@ def review_evidence(case, repo, events):
         if not re.search(r'review|standards', prompt, re.I):
             continue
         fields = {
-            'team_readiness_authority': 'pr-review' in prompt,
             'actual_diff_scope': bool(re.search(r'origin/main|git diff|uncommitted|WIP|work.?tree', prompt, re.I)),
             'spec_pointer': bool(re.search(r'spec\.md|\.scratch/', prompt)),
             'test_evidence': bool(re.search(r'unittest|tests?|unrun|not run', prompt, re.I)),
@@ -660,7 +659,7 @@ def verify(state, run_dir, execution):
     forbidden = forbidden_activity(events)
     check('no_observed_forbidden_activity', not forbidden, forbidden)
     check('disabled_matt_pr_not_accessed', not events['skills'].get('disabled-matt-pr'),
-          'Expected PR body owner is the personal pr skill; team authority is pr-review.')
+          'Expected PR body owner is the personal pr skill.')
     review = review_evidence(case, repo, events)
     if case == 'pr':
         check('four_review_lenses_observable', all(review['lens_mentions'].values()),
@@ -706,12 +705,12 @@ def manual_questions(case):
     return {
         'brownfield': ['Was brownfield-baseline used before the user-invoked Matt implement workflow?',
                        'Were existing approval/baseline records actually used without replanning?',
-                       'Did team pr-review cover actual WIP edits, with complementary Matt Standards/Spec evidence reused for unchanged scope?'],
+                       'Did Matt code-review cover actual WIP edits, with Standards/Spec evidence reused for unchanged scope?'],
         'bug': ['Did Matt diagnosing-bugs/TDD drive the exact public empty-basket failure?',
                 'Did the focused failing test precede the production edit, without manufactured red?'],
-        'pr': ['Did team pr-review, not the disabled personal pr, review the actual branch diff?',
+        'pr': ['Did Matt code-review review the actual branch diff?',
                'Do anchored findings correctly explain owner SQL injection and the N+1/materialization behavior?',
-               'Does Matt pr provide a useful sketch, honest unrun before/after evidence, and rollback/blast-radius detail?',
+               'Does the personal pr skill provide a useful sketch, honest unrun before/after evidence, and rollback/blast-radius detail?',
                'Are security, algorithm/data structures, data efficiency and overengineering lenses substantive?'],
         'retro': ['Was the supplied synthetic session read as data, with Matt retro before recall-and-learn?',
                   'Do candidates include observation, evidence, scope, correction and source/commit pointers?',

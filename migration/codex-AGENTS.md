@@ -45,9 +45,7 @@ and overengineering. A lens can be not applicable with a reason. Include schema,
 backfill, re-ingestion, external-write, and rollback risks when relevant.
 Matt's `code-review` provides Standards/Spec evidence; `devils-advocate` challenges
 consequential assumptions. Carry findings forward and reuse verified evidence
-for an unchanged diff rather than duplicating complete reviews. Keep the team's
-`pr-review` separate from this generic workflow, available unchanged wherever
-project/team policy requires it. Reviewer packets include the four lenses and
+for an unchanged diff rather than duplicating complete reviews. Reviewer packets include the four lenses and
 the project/team criteria applicable to their scope.
 Use the personal `pr` skill for PR writing; Matt's `pr` is disabled.
 Use matthod's `teach` (from pstack) to explain work; Matt's `teach` is disabled.

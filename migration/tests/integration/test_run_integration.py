@@ -157,7 +157,7 @@ class HarnessTests(unittest.TestCase):
         result = harness.review_evidence('pr', run / 'repo', evidence)
         self.assertEqual(result['delegation_coverage'], 'not_exercised')
         self.assertTrue(result['coverage_gaps'])
-        packet = ('Team pr-review; origin/main...HEAD; .scratch/account-report/spec.md. '
+        packet = ('Review origin/main...HEAD; .scratch/account-report/spec.md. '
                   'Tests are unrun; static-only limitation. Lenses: security, algorithms/data structures, '
                   'data/analytics efficiency, overengineering.')
         evidence = self.make_events([{'type': 'item.completed', 'item': {

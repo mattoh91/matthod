@@ -101,9 +101,7 @@ before committing to a design or delivering it; request `summon-council` when
 independent specialist perspectives are useful. The L1/L2/L3 comparison below
 maps this coverage to proposed extensions; those labels are not skill commands.
 
-**Outside this generic flow:** a team's `pr-review` remains enabled and follows
-that project's policy. It is not a matthod flow step or a generic gate added
-here. Your personal `pr` skill writes PR bodies; Matt's `pr` is
+**PR bodies:** your personal `pr` skill writes PR bodies; Matt's `pr` is
 disabled. Writing a body does not authorize publishing, merging, or external writes.
 
 ## Working Without Starting Over
