@@ -54,6 +54,12 @@ Some checklists adapt ideas from Lauren Tan's pstack. See the
 Statechart includes pstack's checker, diagram generator and tests; its
 [notice](migration/skills/statechart/NOTICE.md) records the pinned source
 and local adaptations.
+`teach`, `how`, `why`, `unslop` and `in-your-own-words` are copies of pstack
+skills that you start yourself. `teach` explains a piece of work so you
+understand it, and follows `how`, `why` and `unslop` to do so. It replaces
+Matt's `teach`, which is disabled. `in-your-own-words` restates your goals and
+problem in the agent's words. Each skill's `NOTICE.md` records its pinned
+source and any local changes.
 Use a named skill directly when you want its exact workflow; the router's
 playbooks can run without silently invoking Matt's explicit-only commands.
 
@@ -84,7 +90,7 @@ It reuses agreed scope, tracker conventions and verification already in place.
 | `recall-and-learn` | matthod | Stage evidence-backed lessons; promote only with explicit human approval. Also retrieve fresh context when resuming. |
 
 Use the installed skill picker or `$skill-name`. Choose Matt's namespaced entry
-when names overlap, except `pr` (below). Explicit-only skills may
+when names overlap, except `pr` (below) and `teach` (above). Explicit-only skills may
 not appear in the implicit catalog; resolve them from the active installed
 plugin's `skills/engineering/` or `skills/productivity/`, not a stale cache copy.
 The full published plugin remains available beyond the skills shown here.
@@ -241,7 +247,7 @@ for review instead of overwriting them:
 ```sh
 cd "$HOME/Repos/matthod" || exit 1
 mkdir -p "$HOME/.codex/skills" || exit 1
-for skill in matthod matthod-retro setup-verification maintain-verification statechart brownfield-baseline recall-and-learn devils-advocate summon-council jev-decisions; do
+for skill in matthod matthod-retro setup-verification maintain-verification statechart brownfield-baseline recall-and-learn devils-advocate summon-council jev-decisions teach how why unslop in-your-own-words; do
   src="migration/skills/$skill"
   dst="$HOME/.codex/skills/$skill"
   if [ ! -f "$src/SKILL.md" ]; then

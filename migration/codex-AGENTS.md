@@ -50,6 +50,7 @@ for an unchanged diff rather than duplicating complete reviews. Keep the team's
 project/team policy requires it. Reviewer packets include the four lenses and
 the project/team criteria applicable to their scope.
 Use the personal `pr` skill for PR writing; Matt's `pr` is disabled.
+Use matthod's `teach` (from pstack) to explain work; Matt's `teach` is disabled.
 Adversarial/council review is additional scrutiny when justified. Never substitute
 model confidence for tests, approval, or verified security/operational evidence.
 

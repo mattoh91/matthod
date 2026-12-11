@@ -24,7 +24,8 @@ class HarnessIdentityTests(unittest.TestCase):
         directory = ROOT / data["skills"]
         expected = {"matthod", "matthod-retro", "setup-verification", "maintain-verification",
                     "brownfield-baseline", "recall-and-learn", "devils-advocate",
-                    "summon-council", "jev-decisions", "statechart"}
+                    "summon-council", "jev-decisions", "statechart",
+                    "teach", "how", "why", "unslop", "in-your-own-words"}
         self.assertEqual({p.name for p in directory.iterdir() if p.is_dir()}, expected)
         for name in expected:
             self.assertTrue((directory / name / "SKILL.md").is_file())
