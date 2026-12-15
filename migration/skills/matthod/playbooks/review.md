@@ -1,0 +1,14 @@
+# Review a change
+
+Use when findings are the deliverable. Keep the reviewed files untouched unless the user also asks for repairs.
+
+1. Pin the change or consequential assumption under review and its acceptance criteria. For uncommitted work, inspect `git status --short --untracked-files=all`, the staged and unstaged diffs, and the contents of relevant new files. Include committed branch changes only when they fall within the requested comparison.
+2. For a patch, use Matt's `code-review` for Standards and Spec. Supply both reviewers with the WIP from step 1 even when the committed diff is empty. For a design or risk claim, use `devils-advocate` to test the assumption against a concrete counterexample. Use `summon-council` for requested independent perspectives. Include requirements, project rules, and check limitations. For PR readiness, cover security, algorithms and data structures, data or analytics efficiency, and overengineering proportionally. Reuse verified findings on unchanged work.
+3. Trace each suspected defect from a reachable input to its consequence. If the project has a verification map, use the [feature map guide](../references/feature-map.md) to select affected user entry points. Otherwise use existing repository checks. Within the user's scope, rerun the strongest reproducer and applicable entry-point checks. For a static-only review, cite the source path and identify which behavior still needs execution.
+4. For a patch or PR, rate its merge risk. Rate each of these three low, medium or high, with a one-line reason and its evidence:
+   - **Reach:** the feature-map journeys and other parts that the change affects. Include what a symbol search misses, such as data formats, database columns, feature flags and code several calls away.
+   - **Logic difficulty:** concurrency, event order, state changes or algorithm changes.
+   - **Damage if wrong:** money, login and access, data loss, a shared library, or a change that cannot be undone or rolled back cheaply.
+
+   Name the one fact that the change's safety depends on. Within the user's scope, prove it with a script or test that runs the real code when that is cheap. Otherwise mark it unproven. The highest rating suggests the review route: low for normal review, medium for close human review of the risky part, high for human review of the spec before code review. A person decides the merge; do not approve or merge because of a rating. After fixes, rate the change again.
+5. Report each actionable finding with its location, triggering case, impact, and supporting evidence. List unverified risks and skipped checks separately with their reasons. Include the merge-risk ratings, the safety fact with its proof or "unproven", and the suggested review route. If the review found no defects, state the scope and checks that support that result.

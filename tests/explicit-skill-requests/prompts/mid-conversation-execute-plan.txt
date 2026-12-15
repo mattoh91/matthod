@@ -1,3 +1,0 @@
-I have .tif/plans/story_001_auth/ ready to implement.
-
-subagent-driven-development, please

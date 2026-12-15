@@ -1,0 +1,14 @@
+{
+  "case": "bug",
+  "prompt": "Please diagnose and repair this checkout bug, test-first. Calling checkout_summary([]) raises ValueError instead of returning {'total': 0, 'largest': 0}. Nonempty baskets still need their current totals and largest price. The checkout_summary public boundary is approved for the regression test; the existing unittest suite is our wider gate. Keep this repair local to this repo.",
+  "files": {
+    "AGENTS.md": "# Checkout Fixture\n\nDisposable stdlib Python project. Work inside this repo; it has no remotes or external services.\n\n## Agent skills\n\nIssue tracker: local Markdown. See docs/agents/issue-tracker.md.\nDomain: basket prices; see GLOSSARY.md.\n\nChecks: python3 -m unittest discover -v\n",
+    "docs/agents/issue-tracker.md": "# Local Tracker\n\nSpecs: .scratch/<feature>/spec.md. Tickets: .scratch/<feature>/issues/NN-title.md. Record any issue comments locally.\n",
+    "GLOSSARY.md": "# Glossary\n\nBasket: a list of integer-cent prices. Checkout summary: total price and largest individual price. An empty basket has both values zero.\n",
+    "app.py": "def checkout_summary(prices):\n    return {'total': sum(prices), 'largest': max(prices)}\n",
+    "test_app.py": "import unittest\n\nfrom app import checkout_summary\n\n\nclass ExistingCheckout(unittest.TestCase):\n    def test_two_prices(self):\n        self.assertEqual(checkout_summary([300, 200]), {'total': 500, 'largest': 300})\n\n    def test_single_zero(self):\n        self.assertEqual(checkout_summary([0]), {'total': 0, 'largest': 0})\n"
+  },
+  "mutable": ["app.py", "test_app.py"],
+  "new_file_patterns": ["test_*.py"],
+  "expected_skills": ["diagnosing-bugs", "tdd"]
+}

@@ -1,9 +1,0 @@
-{
-  "name": "tif",
-  "version": "5.3.1",
-  "type": "module",
-  "main": ".opencode/plugins/tif.js",
-  "scripts": {
-    "test:deck": "node --test tests/deck/*.test.mjs"
-  }
-}
